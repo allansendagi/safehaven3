@@ -78,11 +78,11 @@ export function QuadrantArt({ q }: { q: 1 | 2 | 3 | 4 }) {
 /** The original SafeHaven logo (wordmark set in the three circles), from
  *  public/images/logo. White on dark grounds, navy on paper. */
 export function Logo({ height = 48, tone = "white" }: { height?: number; tone?: "white" | "navy" }) {
-  const w = Math.round((height * 749) / 527);
+  const w = Math.round((height * 760) / 530);
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`/images/logo/safehaven-logo-${tone}.png`}
+      src={`/images/logo/safehaven-logo-${tone}.svg`}
       alt="SafeHaven"
       width={w}
       height={height}
