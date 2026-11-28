@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   description,
   keywords:
-    "SafeHaven, societal readiness, AI governance, AI TownSquare, Societal Readiness Index, Readiness Institute, NOMOS, computable authority",
+    "SafeHaven, societal readiness, AI governance, AI TownSquare, Societal Readiness Index, Readiness Institute, Computable Authority, NOMOS",
   openGraph: {
     title: "SafeHaven: Preparing civilization for the age of AI",
     description,

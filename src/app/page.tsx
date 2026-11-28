@@ -2,6 +2,7 @@ import Link from "next/link";
 import GapChart from "@/components/site/GapChart";
 import Arrow from "@/components/site/Arrow";
 import HomeNewsletterSignup from "@/components/HomeNewsletterSignup";
+import Equation, { TERMS } from "@/components/site/Equation";
 
 const SYSTEMS = [
   {
@@ -31,10 +32,10 @@ const SYSTEMS = [
   {
     n: "04",
     role: "Authority",
-    name: "NOMOS",
-    line: "Make institutional authority computable.",
-    now: "Laws and policies sealed as rules a machine can check and anyone can verify, so an AI system acts only where an institution has said it may. Live, with an open specification.",
-    href: "/nomos-protocol",
+    name: "Computable Authority",
+    line: "Authorize the act, not the agent.",
+    now: "The discipline of making institutional authority executable by machines and verifiable by anyone who did not write it. Its research is published in the open, and NOMOS is its working protocol.",
+    href: "/computable-authority",
   },
 ];
 
@@ -62,6 +63,14 @@ const RECORD = [
     href: "/readiness",
     label: "See the Index",
     out: false,
+  },
+  {
+    when: "25 entries",
+    what: "Computable Authority",
+    detail: "A research library that defines the field, with its central result, that the agent is not an input to the verdict, proved in Lean.",
+    href: "https://www.computableauthority.com/research",
+    label: "Read the research",
+    out: true,
   },
   {
     when: "Live",
@@ -199,6 +208,7 @@ export default function Home() {
               Four connected systems that help people, institutions and
               societies understand AI, measure where they stand, adapt, and
               govern what increasingly capable machines are allowed to do.
+              Dialogue. Measurement. Action. Computable Authority.
             </p>
           </div>
 
@@ -227,7 +237,61 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 04. What exists today */}
+      {/* 04. Computable Authority */}
+      <section className="sh-section on-ink">
+        <div className="sh-wrap">
+          <div className="grid lg:grid-cols-12 gap-12 items-end">
+            <div className="lg:col-span-7">
+              <p className="sh-eyebrow">Computable Authority · An emerging discipline</p>
+              <h2 className="sh-h1 mt-6">
+                Authorize the act, <span className="sh-em">not the agent.</span>
+              </h2>
+            </div>
+            <p className="sh-lede lg:col-span-5">
+              Machines must be able to determine what they can do and also
+              what they are authorised to do. SafeHaven founded the
+              discipline that makes institutional authority executable by
+              machines and verifiable by anyone who did not write it.
+            </p>
+          </div>
+
+          <div className="mt-16 pt-12 border-t border-[var(--line-on-ink)] grid lg:grid-cols-12 gap-12 items-center">
+            <Equation className="lg:col-span-7 text-[clamp(2.5rem,6.2vw,5.25rem)]" />
+            <dl className="lg:col-span-5">
+              {TERMS.map(([sym, means]) => (
+                <div key={sym} className="flex gap-6 items-baseline py-3 border-b border-[var(--line-on-ink)]">
+                  <dt className="font-serif italic text-2xl text-gold w-6">{sym}</dt>
+                  <dd className="text-[0.98rem] opacity-80">{means}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="mt-14 grid md:grid-cols-3 gap-x-12 gap-y-8">
+            {[
+              ["The agent is not an input.", "Authority is the institution's sealed rules, applied to proven facts about the exact action, by the system that would change. Proved in Lean."],
+              ["Machine-enforced. Human-sovereign.", "People still grant authority, decide the cases it reserves, and answer for the result."],
+              ["Built, and in use.", "NOMOS is the working protocol: an open specification, a verifier anyone can run, and laws published as authority."],
+            ].map(([head, body]) => (
+              <div key={head}>
+                <h3 className="sh-h3">{head}</h3>
+                <p className="sh-body mt-3">{body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12 flex flex-wrap gap-3">
+            <Link href="/computable-authority" className="sh-btn sh-btn--gold">
+              Computable Authority <Arrow />
+            </Link>
+            <Link href="/nomos-protocol" className="sh-btn sh-btn--line">
+              NOMOS, the protocol <Arrow />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 05. What exists today */}
       <section className="sh-section">
         <div className="sh-wrap">
           <p className="sh-eyebrow">On the record</p>
@@ -254,7 +318,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 05. The vision */}
+      {/* 06. The vision */}
       <section className="sh-section on-ink">
         <div className="sh-wrap">
           <p className="sh-eyebrow">Our vision</p>
@@ -292,7 +356,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 06. Take part */}
+      {/* 07. Take part */}
       <section className="sh-section">
         <div className="sh-wrap">
           <div className="grid lg:grid-cols-12 gap-12">

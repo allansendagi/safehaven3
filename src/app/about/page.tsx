@@ -29,7 +29,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About SafeHaven"
         title={<>We build what a society needs <span className="sh-em">to keep pace with AI.</span></>}
-        lede="SafeHaven is the organisation behind AI TownSquare, the Societal Readiness Index, the Readiness Institute and NOMOS. Each is a working part of one idea: civic infrastructure for the Intelligence Age."
+        lede="SafeHaven is the organisation behind AI TownSquare, the Societal Readiness Index, the Readiness Institute, and Computable Authority with its protocol, NOMOS. Each is a working part of one idea: civic infrastructure for the Intelligence Age."
       />
 
       <section className="sh-section">
@@ -52,7 +52,8 @@ export default function AboutPage() {
               it as four connected systems, each useful alone and stronger
               together: a place for society to think, a way to measure
               where it stands, an institute to close the gaps, and a
-              protocol that makes the resulting rules hold.
+              discipline, Computable Authority, that makes the resulting
+              rules hold for machines.
             </p>
             <Link href="/#system" className="sh-link mt-8">See the system <Arrow /></Link>
           </div>

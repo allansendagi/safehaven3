@@ -9,6 +9,7 @@ const NAV = [
   { href: "/ai-townsquare", label: "AI TownSquare" },
   { href: "/readiness", label: "Readiness Index" },
   { href: "/readiness-institute", label: "Institute" },
+  { href: "/computable-authority", label: "Computable Authority" },
   { href: "/nomos-protocol", label: "NOMOS" },
   { href: "/about", label: "About" },
 ];
@@ -34,7 +35,7 @@ const Header = () => {
           />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Main">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-8" aria-label="Main">
           {NAV.map((item) => {
             const active = pathname === item.href || pathname?.startsWith(item.href + "/");
             return (

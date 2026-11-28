@@ -28,14 +28,14 @@ const OPEN = [
   ["An open specification", "The format and the checks are published, so anyone can build an independent implementation.", "https://github.com/nomos-spec/spec"],
   ["A verifier anyone can run", "A sealed rule set can be checked offline with a public key. No account, and no call to NOMOS.", "https://www.nomosprotocol.com/docs"],
   ["A public Exchange", "Laws such as the EU AI Act and Gulf data protection laws, published as authority that agents and systems can query.", "https://www.nomosprotocol.com/exchange"],
-  ["The research", "Computable Authority: the papers behind the idea, and the open questions that remain.", "https://www.computableauthority.com"],
+  ["The research", "Computable Authority: the papers behind the protocol, the proofs, and the questions that remain open.", "https://www.computableauthority.com/research"],
 ];
 
 export default function NomosProtocolPage() {
   return (
     <main>
       <PageHero
-        eyebrow="04 · Authority · A SafeHaven venture"
+        eyebrow="Computable Authority · The working protocol"
         title={<>NOMOS. <span className="sh-em">Make institutional authority computable.</span></>}
         lede="AI systems can act faster than institutions can explain their authority. NOMOS turns laws, regulations and policies into rules a machine can check and anyone can verify, so that an AI system acts only where an institution has said it may."
       >
@@ -62,7 +62,9 @@ export default function NomosProtocolPage() {
               and policy, written for people to read.
             </p>
             <p className="sh-body">
-              NOMOS makes that authority something software can be held to.
+              Computable Authority is the discipline that studies this
+              problem. NOMOS is its working protocol: it makes that
+              authority something software can be held to.
               The rule that permits an action, the institution that issued
               it and the people who approved it travel with the action
               itself, and are checked at the point where it takes effect.
@@ -118,7 +120,7 @@ export default function NomosProtocolPage() {
           </div>
           <div className="lg:col-span-4 lg:col-start-9 flex flex-col gap-3 items-start">
             <a href="https://www.nomosprotocol.com/contact" target="_blank" rel="noopener noreferrer" className="sh-btn sh-btn--gold">Request a briefing <Arrow out /></a>
-            <Link href="/#system" className="sh-btn sh-btn--line">The whole system <Arrow /></Link>
+            <Link href="/computable-authority" className="sh-btn sh-btn--line">The discipline <Arrow /></Link>
           </div>
         </div>
       </section>

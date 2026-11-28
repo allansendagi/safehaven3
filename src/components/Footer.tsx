@@ -19,6 +19,7 @@ const Footer = () => {
               <li><Link href="/ai-townsquare" className={col}>AI TownSquare</Link></li>
               <li><Link href="/readiness" className={col}>Societal Readiness Index</Link></li>
               <li><Link href="/readiness-institute" className={col}>Readiness Institute</Link></li>
+              <li><Link href="/computable-authority" className={col}>Computable Authority</Link></li>
               <li><Link href="/nomos-protocol" className={col}>NOMOS</Link></li>
             </ul>
           </div>
@@ -29,7 +30,7 @@ const Footer = () => {
               <li><Link href="/readiness/white-paper" className={col}>The manifesto</Link></li>
               <li><Link href="/book" className={col}>The book</Link></li>
               <li><a href="https://readinessinstitute.substack.com" target="_blank" rel="noopener noreferrer" className={col}>Newsletter</a></li>
-              <li><a href="https://www.computableauthority.com" target="_blank" rel="noopener noreferrer" className={col}>Computable Authority research</a></li>
+              <li><a href="https://www.computableauthority.com/research" target="_blank" rel="noopener noreferrer" className={col}>Research library</a></li>
             </ul>
           </div>
 
@@ -37,6 +38,7 @@ const Footer = () => {
             <h2 className="sh-eyebrow mb-5">Elsewhere</h2>
             <ul className="space-y-3">
               <li><a href="https://aitownsquare.org" target="_blank" rel="noopener noreferrer" className={col}>aitownsquare.org</a></li>
+              <li><a href="https://www.computableauthority.com" target="_blank" rel="noopener noreferrer" className={col}>computableauthority.com</a></li>
               <li><a href="https://www.nomosprotocol.com" target="_blank" rel="noopener noreferrer" className={col}>nomosprotocol.com</a></li>
               <li><a href="https://linkedin.com/company/safehavenai" target="_blank" rel="noopener noreferrer" className={col}>LinkedIn</a></li>
               <li><a href="https://x.com/AITownSquare" target="_blank" rel="noopener noreferrer" className={col}>X</a></li>

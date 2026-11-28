@@ -112,7 +112,7 @@ export default function ReadinessInstitutePage() {
           </div>
           <div className="lg:col-span-4 lg:col-start-9 flex flex-col gap-3 items-start">
             <Link href="/join" className="sh-btn sh-btn--gold">Start a conversation <Arrow /></Link>
-            <Link href="/nomos-protocol" className="sh-btn sh-btn--line">04 · NOMOS <Arrow /></Link>
+            <Link href="/computable-authority" className="sh-btn sh-btn--line">04 · Computable Authority <Arrow /></Link>
           </div>
         </div>
       </section>
