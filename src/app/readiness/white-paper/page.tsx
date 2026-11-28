@@ -112,7 +112,7 @@ export default function WhitePaperPage() {
                   <div className="absolute inset-0 bg-gradient-to-r from-[#1a365d] to-[#2c4c7c] opacity-90"></div>
                   <div className="absolute inset-0 flex items-center justify-center text-white text-center p-6">
                     <div>
-                      <h3 className="text-2xl font-bold mb-2">Manifesto</h3>
+                      <h2 className="text-2xl font-bold mb-2">Manifesto</h2>
                       <p className="text-lg mb-4">Towards Societal Readiness</p>
                       <p className="text-sm">The Readiness Institute</p>
                       <p className="text-sm">2025</p>
@@ -122,7 +122,7 @@ export default function WhitePaperPage() {
               </div>
               
               <div className="w-full md:w-2/3">
-                <h3 className="text-2xl font-bold text-[var(--background)] mb-4">Executive Summary</h3>
+                <h2 className="text-2xl font-bold text-[var(--background)] mb-4">Executive Summary</h2>
                 <p className="mb-4 text-[var(--background)]">
                   This manifesto presents a framework for assessing and enhancing societal readiness for advanced artificial intelligence and potential superintelligence. It outlines the challenges of exponential AI growth against linear societal adaptation and proposes structured approaches to bridge this gap.
                 </p>

@@ -370,7 +370,7 @@ export default function Home() {
           </div>
 
           {/* The argument */}
-          <div className="sh-band">
+          <div className="sh-band sh-band--data">
             <div className="sh-band__text">
               <span className="sh-eyebrow" style={{ color: "#FFD60A" }}>The argument</span>
               <span className="sh-band__rule" />
@@ -404,7 +404,7 @@ export default function Home() {
           </div>
 
           {/* The Index */}
-          <div className="sh-band" id="index" style={{ scrollMarginTop: 80 }}>
+          <div className="sh-band sh-band--data" id="index" style={{ scrollMarginTop: 80 }}>
             <div className="sh-band__text">
               <span className="sh-eyebrow" style={{ color: "#FFD60A" }}>02 · Measurement</span>
               <span className="sh-band__rule" />
@@ -486,7 +486,7 @@ export default function Home() {
       </section>
 
       {/* ── Stay updated · Connect ──────────────────────────── */}
-      <section className="sh-paper sh-pad" aria-label="Stay updated">
+      <section id="newsletter" className="sh-paper sh-pad" aria-label="Stay updated" style={{ scrollMarginTop: 80 }}>
         <div className="sh-wrap">
           <div className="sh-news">
             <div className="sh-news__col">

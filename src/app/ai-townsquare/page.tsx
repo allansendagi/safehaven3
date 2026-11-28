@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/ai-townsquare" },
   title: "AI TownSquare",
   description:
-    "AI TownSquare brings twenty-five people from across a society into one room for one hour, on one question. What they conclude is published within two days, in their words.",
+    "Twenty-five people, one question, sixty minutes: AI TownSquare turns civic dialogue on AI into a public Civic Brief within 48 hours.",
 };
 
 /* Phase timings from aitownsquare.org/protocol. */

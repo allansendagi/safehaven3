@@ -31,7 +31,7 @@ export default function Footer() {
           <p className="sh-serif sh-dark" style={{ margin: 0, fontSize: "clamp(32px,4vw,56px)", fontWeight: 500, lineHeight: 1.04, letterSpacing: "-.035em", maxWidth: 760 }}>
             Civic infrastructure for <span className="sh-g">the Intelligence Age.</span>
           </p>
-          <Logo height={110} />
+          <span className="sh-footer__logo"><Logo height={110} /></span>
         </div>
 
         <div className="sh-footer__cols sh-dark">
@@ -55,7 +55,7 @@ export default function Footer() {
             <a href="https://www.computableauthority.com" {...ext}>computableauthority.com</a>
             <a href="https://www.nomosprotocol.com" {...ext}>nomosprotocol.com</a>
             <span>
-              <a href="https://linkedin.com/company/safehavenai" {...ext}>LinkedIn</a> · <a href="https://x.com/AITownSquare" {...ext}>X</a>
+              <a href="https://linkedin.com/company/safehavenai" {...ext}>LinkedIn</a>&nbsp;·&nbsp;<a href="https://x.com/AITownSquare" {...ext}>X</a>
             </span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>

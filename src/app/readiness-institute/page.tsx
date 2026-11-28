@@ -31,9 +31,9 @@ export default function ReadinessInstitutePage() {
         lede="A measurement changes nothing by itself. The Institute takes the gaps the Societal Readiness Index finds and works with institutions and communities on research, programmes and new models that close them."
       >
         <Link href="/join" className="sh-btn sh-btn--gold">Partner with the Institute <Arrow /></Link>
-        <a href="https://readinessinstitute.substack.com" target="_blank" rel="noopener noreferrer" className="sh-btn sh-btn--line">
-          Read the newsletter <Arrow out />
-        </a>
+        <Link href="/#newsletter" className="sh-btn sh-btn--line">
+          Get the newsletter <Arrow />
+        </Link>
       </PageHero>
 
       <section className="sh-section">

@@ -17,12 +17,12 @@ import { Analytics } from "@vercel/analytics/react";
 
 const mission = "Preparing civilisation for the advent of artificial intelligence and superintelligence.";
 const description =
-  "SafeHaven is preparing civilisation for the advent of artificial intelligence and superintelligence. It builds the civic infrastructure that closes the gap between what AI can do and what institutions are ready for: AI TownSquare, the Societal Readiness Index, the Readiness Institute, and Computable Authority with its protocol, NOMOS.";
+  "SafeHaven builds civic infrastructure for the Intelligence Age: AI TownSquare, the Societal Readiness Index, the Readiness Institute and NOMOS.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.safehavenai.world"),
   title: {
-    default: "SafeHaven: Preparing civilisation for the advent of AI and superintelligence",
+    default: "SafeHaven: Preparing civilisation for AI and superintelligence",
     template: "%s | SafeHaven",
   },
   description,
