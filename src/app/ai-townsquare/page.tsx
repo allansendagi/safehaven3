@@ -1,268 +1,182 @@
-import React from 'react';
-import Link from 'next/link';
-import NewsletterSignup from '@/components/NewsletterSignup';
+import type { Metadata } from "next";
+import { Button, Eyebrow, PhotoFrame, Stat } from "@/components/sh/ui";
+import { ApplyForm } from "@/components/sh/interactive";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/ai-townsquare" },
+  title: "AI TownSquare",
+  description:
+    "Twenty-five people, one question, sixty minutes: AI TownSquare turns civic dialogue on AI into a public Civic Brief within 48 hours.",
+};
+
+/* Phase timings from aitownsquare.org/protocol. */
+const MINUTES = [5, 7, 6, 17, 10, 10, 5];
+const PHASES: [string, string][] = [
+  ["Prime", "The question, and the facts everyone needs to begin from the same place."],
+  ["Complicate", "The case against the easy answer."],
+  ["Position", "Each person says where they stand, before discussion sways them."],
+  ["Breakout", "Small groups, mixed on purpose, work the hardest part."],
+  ["Shareback", "Each group reports to the room, disagreements included."],
+  ["Synthesize", "What the room agrees on, and what it doesn't."],
+  ["Capture", "Recorded for the Civic Brief, published within 48 hours."],
+];
 
 export default function AITownSquarePage() {
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-r from-[#1a365d] to-[#2c4c7c] text-white">
-        <div className="container-wide">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 animate-fade-in">
-              AI TownSquare
-            </h1>
-            <p className="text-xl mb-8 animate-fade-in">
-              The mission is to bridge the gap between AI's advancement and societal readiness.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up">
-              <Link href="#upcoming-events" className="btn-accent">
-                Upcoming Events
-              </Link>
-              <Link href="#join-discussion" className="btn-outline border-white text-white hover:bg-white hover:text-[#1a365d]">
-                Join the Discussion
-              </Link>
-            </div>
-          </div>
+    <main className="sh-ink">
+      {/* ── hero photo ───────────────────────────────────── */}
+      <PhotoFrame caption="" src="/images/difc-dubai.webp" alt="The Dubai International Financial Centre, venue of the Dubai node" position="center 35%" style={{ minHeight: "clamp(560px, 82vh, 780px)", display: "flex" }}>
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg,rgba(18,35,26,.96) 6%,rgba(18,35,26,.2) 60%,rgba(18,35,26,.5))" }} />
+        <div className="sh-wrap sh-dark" style={{ position: "relative", width: "100%", display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: 26, paddingBottom: "clamp(40px,6vw,72px)", paddingTop: 120 }}>
+          <Eyebrow className="sh-in">01 · Dialogue</Eyebrow>
+          <h1 className="sh-display sh-in sh-in--1" style={{ fontSize: "clamp(44px,7vw,104px)", lineHeight: 1, maxWidth: 1080 }}>
+            Give society a place <span className="sh-g">to think together.</span>
+          </h1>
+          <p className="sh-lede sh-in sh-in--2" style={{ maxWidth: 640 }}>
+            AI TownSquare brings twenty-five people from across a society into one room for one hour, on one question. What they conclude is published within two days, in their words, for anyone to read.
+          </p>
+        </div>
+      </PhotoFrame>
+
+      {/* ── numbers ──────────────────────────────────────── */}
+      <section className="sh-wrap" style={{ paddingBlock: "clamp(48px,6vw,72px) clamp(56px,8vw,96px)" }}>
+        <div className="sh-stats sh-stats--lg">
+          <Stat n="25" label="people, chosen so no one group fills the room" />
+          <Stat n="60" label="minutes, so it fits a working day" />
+          <Stat n="7" label="phases, identical in every city, so cities can be compared" />
+          <Stat n="48" suffix="h" label="to a public Civic Brief, numbered and permanent" />
         </div>
       </section>
 
-      {/* About AI TownSquare */}
-      <section className="py-16 bg-white">
-        <div className="container-wide">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+      {/* ── how: seven phases on a ring ──────────────────── */}
+      <section id="how" className="sh-paper sh-pad" style={{ scrollMarginTop: 72 }}>
+        <div className="sh-wrap" style={{ display: "flex", flexWrap: "wrap", gap: 64, alignItems: "center" }}>
+          <div style={{ flex: "1 1 400px", minWidth: 0, display: "flex", justifyContent: "center" }}>
+            <svg className="sh-chart" viewBox="-75 10 670 490" width="100%" style={{ maxWidth: 500 }} role="img" aria-label="The seven phases of an AI TownSquare arranged around a ring: Prime, Complicate, Position, Breakout, Shareback, Synthesize, Capture">
+              <circle cx="260" cy="260" r="190" fill="none" stroke="#182D21" strokeOpacity=".3" />
+              <circle cx="264" cy="255" r="190" fill="none" stroke="#182D21" strokeOpacity=".18" />
+              <path d="M260 70 A190 190 0 0 1 408 141" fill="none" stroke="#FFD60A" strokeWidth="4" />
+              <g fontSize="20" fill="#182D21">
+                <circle cx="260" cy="70" r="7" fill="#182D21" />
+                <text className="serif" x="260" y="44" textAnchor="middle">1 · Prime</text>
+                <circle cx="408" cy="141" r="6" fill="#F1EDE8" stroke="#182D21" strokeWidth="1.5" />
+                <text className="serif" x="424" y="134">2 · Complicate</text>
+                <circle cx="445" cy="302" r="6" fill="#F1EDE8" stroke="#182D21" strokeWidth="1.5" />
+                <text className="serif" x="462" y="308">3 · Position</text>
+                <circle cx="342" cy="431" r="6" fill="#F1EDE8" stroke="#182D21" strokeWidth="1.5" />
+                <text className="serif" x="352" y="466">4 · Breakout</text>
+                <circle cx="178" cy="431" r="6" fill="#F1EDE8" stroke="#182D21" strokeWidth="1.5" />
+                <text className="serif" x="168" y="466" textAnchor="end">5 · Shareback</text>
+                <circle cx="75" cy="302" r="6" fill="#F1EDE8" stroke="#182D21" strokeWidth="1.5" />
+                <text className="serif" x="58" y="308" textAnchor="end">6 · Synthesize</text>
+                <circle cx="112" cy="141" r="6" fill="#F1EDE8" stroke="#182D21" strokeWidth="1.5" />
+                <text className="serif" x="96" y="134" textAnchor="end">7 · Capture</text>
+              </g>
+              <text className="serif" x="260" y="252" textAnchor="middle" fontWeight="500" fontSize="30" fill="#182D21">One question</text>
+              <text className="mono" x="260" y="284" textAnchor="middle" fontSize="12" fill="#5E6B63" letterSpacing="1.4">60 MINUTES</text>
+            </svg>
+          </div>
+          <div style={{ flex: "1 1 500px", minWidth: 0, display: "flex", flexDirection: "column", gap: 24 }}>
+            <Eyebrow>How it works</Eyebrow>
+            <h2 className="sh-h2" style={{ fontSize: "clamp(32px,4vw,54px)" }}>The same seven phases, in every city.</h2>
             <div>
-              <h2 className="section-subtitle mb-4">What is AI TownSquare?</h2>
-              <p className="text-gray-700 mb-4">
-               AI TownSquare is a global platform designed to bridge the gap between exponential AI growth and society’s linear adaptation—through education, dialogue, and participatory governance. It fosters AI literacy and empowers collaborative, democratic decision-making about our shared future with AI.
-              </p>
-              <p className="text-gray-700 mb-4">
-                As AI systems become increasingly powerful and integrated into our daily lives, it's essential that citizens, organizations, and governments have the knowledge and platforms to engage meaningfully in shaping AI's development and deployment.
-              </p>
-              <p className="text-gray-700">
-                AI TownSquare provides structured forums, educational resources, and collaborative governance frameworks to ensure that AI development aligns with human values and benefits humanity as a whole.
-              </p>
-            </div>
-            <div className="bg-gray-100 rounded-lg p-8">
-              <div className="space-y-6">
-                <div className="flex items-start">
-                  <div className="bg-[var(--primary)] rounded-full p-2 mr-4 text-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg mb-1">Global Reach</h3>
-                    <p className="text-gray-600">Connecting participants from diverse backgrounds and regions worldwide</p>
-                  </div>
+              {PHASES.map(([name, text], i) => (
+                <div key={name} className="sh-ph">
+                  <span className="sh-mono" style={{ fontSize: 13, color: "#5E6B63" }}>{i + 1}</span>
+                  <span className="sh-serif" style={{ fontSize: 22 }}>{name}</span>
+                  <span style={{ fontSize: 15, color: "#3A4A40", lineHeight: 1.55 }}>{text}</span>
+                  <span className="sh-mono" style={{ fontSize: 12, color: "#5E6B63", textAlign: "right" }} >{MINUTES[i]} MIN</span>
                 </div>
-                <div className="flex items-start">
-                  <div className="bg-[var(--primary)] rounded-full p-2 mr-4 text-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg mb-1">AI Literacy</h3>
-                    <p className="text-gray-600">Educational resources to build understanding of AI capabilities and implications</p>
-                  </div>
-                </div>
-                <div className="flex items-start">
-                  <div className="bg-[var(--primary)] rounded-full p-2 mr-4 text-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg mb-1">Participatory Governance</h3>
-                    <p className="text-gray-600">Frameworks for inclusive decision-making about AI development and deployment</p>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Upcoming Events */}
-      <section id="upcoming-events" className="py-16 bg-gray-50">
-        <div className="container-wide">
-          <h2 className="section-title mb-12">Upcoming Events</h2>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Featured: AI TownSquare Dubai */}
-            <div className="card border-2 border-[var(--accent)] relative">
-              <div className="absolute -top-3 left-4 bg-[var(--accent)] text-[var(--primary)] text-xs font-bold px-3 py-1 rounded-full">
-                FEATURED EVENT
-              </div>
-              <div className="bg-[var(--primary)] text-white text-sm font-bold px-3 py-1 rounded-full inline-block mb-4 mt-2">
-                AI TOWNSQUARE DUBAI
-              </div>
-              <h3 className="text-xl font-semibold mb-2">AI TownSquare Dubai</h3>
-              <p className="text-gray-600 mb-4">
-                Join global leaders, innovators, and policymakers in Dubai for a groundbreaking dialogue on AI governance, ethics, and societal readiness. Be part of shaping the future of AI in the Middle East and beyond.
-              </p>
-              <div className="flex items-center text-gray-500 mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-                <span>2026 • Dubai, UAE</span>
-              </div>
-              <Link href="https://www.aitownsquare.org/dubai/" className="btn-primary w-full text-center" target="_blank" rel="noopener noreferrer">
-                Learn More & Register
-              </Link>
-            </div>
-            <div className="card">
-              <div className="bg-[var(--primary)] text-white text-sm font-bold px-3 py-1 rounded-full inline-block mb-4">
-                AI TOWNSQUARE HEALTHCARE
-              </div>
-              <h3 className="text-xl font-semibold mb-2">The World&apos;s First Healthcare AI TownSquare</h3>
-              <p className="text-gray-600 mb-4">
-                Discover how to develop AI-powered clinical assistants that healthcare professionals trust—solutions already deployed by Pfizer, Sanofi, and government health departments worldwide.
-              </p>
-              <div className="flex items-center text-gray-500 mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-                <span>2025 • Date to be Announced • Doha</span>
-              </div>
-              <Link href="https://aitownsquaredoha.scoreapp.com/" className="btn-outline w-full text-center" target="_blank" rel="noopener noreferrer">
-                Register Your Interest
-              </Link>
-            </div>
-            <div className="card">
-              <div className="bg-[var(--primary)] text-white text-sm font-bold px-3 py-1 rounded-full inline-block mb-4">
-                VIRTUAL FORUM
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Global AI Governance Dialogue</h3>
-              <p className="text-gray-600 mb-4">
-                A structured discussion on developing international frameworks for AI governance with experts from policy, industry, and civil society.
-              </p>
-              <div className="flex items-center text-gray-500 mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-                <span>Coming Soon</span>
-              </div>
-              <Link href="/join" className="btn-outline w-full text-center">
-                Register Interest
-              </Link>
-            </div>
-            
-            <div className="card">
-              <div className="bg-[var(--secondary)] text-white text-sm font-bold px-3 py-1 rounded-full inline-block mb-4">
-                WORKSHOP
-              </div>
-              <h3 className="text-xl font-semibold mb-2">AI Literacy for Organizations</h3>
-              <p className="text-gray-600 mb-4">
-                A hands-on workshop for organizational leaders to develop AI literacy programs and readiness assessments for their teams.
-              </p>
-              <div className="flex items-center text-gray-500 mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-                <span>May 3, 2025 • 2:00 PM - 5:00 PM UTC</span>
-              </div>
-              <Link href="/join" className="btn-outline w-full text-center">
-                Register Interest
-              </Link>
-            </div>
-
-            <div className="card">
-              <div className="bg-[var(--accent)] text-[var(--primary)] text-sm font-bold px-3 py-1 rounded-full inline-block mb-4">
-                CONFERENCE
-              </div>
-              <h3 className="text-xl font-semibold mb-2">AI TownSquare Annual Summit</h3>
-              <p className="text-gray-600 mb-4">
-                Our flagship event bringing together stakeholders from around the world to address the challenges and opportunities of AI advancement.
-              </p>
-              <div className="flex items-center text-gray-500 mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-                <span>September 21-23, 2025 • New York City</span>
-              </div>
-              <Link href="/join" className="btn-outline w-full text-center">
-                Register Interest
-              </Link>
-            </div>
+      {/* ── Dubai record ─────────────────────────────────── */}
+      <section id="dubai" className="sh-wrap sh-pad sh-dark" style={{ display: "flex", flexDirection: "column", gap: 48, scrollMarginTop: 72 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 28, flexWrap: "wrap" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16, maxWidth: 760 }}>
+            <Eyebrow>The record · CB-DXB-001</Eyebrow>
+            <h2 className="sh-h2">
+              Dubai, 3 April 2026. <span className="sh-g">AI and the future of work.</span>
+            </h2>
           </div>
-
-          <div className="text-center mt-12">
-            <Link href="https://aitownsquare.org" target="_blank" rel="noopener noreferrer" className="btn-primary">
-              Visit AI TownSquare Global
-            </Link>
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            <Button href="https://www.aitownsquare.org/briefs/CB-DXB-001/" blockOnPhone>Read the Civic Brief →</Button>
+            <Button href="https://www.youtube.com/watch?v=dW4XoVqgIXU" variant="line-d" blockOnPhone>Watch the dialogue</Button>
+          </div>
+        </div>
+        <div className="sh-ts-grid">
+          <PhotoFrame caption="" src="https://images.unsplash.com/photo-1632835223280-8ef429ec3eba?w=1600&q=70&auto=format&fit=crop" alt="A small group in discussion around a table" style={{ minHeight: 320 }} />
+          <div style={{ display: "grid", gridTemplateRows: "1fr 1fr", gap: 20 }}>
+            <PhotoFrame caption="" src="https://images.unsplash.com/photo-1769798643237-8642a3fbe5bc?w=1600&q=70&auto=format&fit=crop" alt="" className="sh-photo--mono" style={{ minHeight: 200 }} />
+            <PhotoFrame caption="" src="/images/ai-townsquare-dubai.jpg" alt="Participants seated in a circle during the AI TownSquare dialogue at DIFC, Dubai" position="58% center" style={{ minHeight: 200 }} />
+          </div>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(320px,100%),1fr))", gap: 40, paddingTop: 12 }}>
+          <blockquote style={{ margin: 0, display: "flex", flexDirection: "column", gap: 14, borderTop: "1px solid rgba(245,242,234,.3)", paddingTop: 22 }}>
+            <p className="sh-serif" style={{ margin: 0, fontSize: "clamp(24px,2.4vw,30px)", fontWeight: 500, lineHeight: 1.3 }}>
+              “The question isn&apos;t whether AI takes jobs. It&apos;s whether we&apos;ve prepared workers for what comes next.”
+            </p>
+            <span className="sh-label">PARTICIPANT · DUBAI</span>
+          </blockquote>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14, borderTop: "1px solid rgba(245,242,234,.3)", paddingTop: 22 }}>
+            <span className="sh-label">WHAT THE ROOM CONCLUDED</span>
+            <ol className="sh-findings">
+              <li><b>Accountability cannot be automated.</b> Every AI decision must trace back to a named person or institution with legal standing: documented decision trails and mandatory appeal, not oversight in principle.</li>
+              <li><b>The upskilling paradox.</b> Fiduciary logic and civic logic give opposite answers on who pays for workforce transition, and no institution yet assigns those costs.</li>
+              <li><b>AI is reshaping cognition, not just employment.</b> The readiness gap is not only institutional; it is in how people judge, decide and take responsibility.</li>
+            </ol>
+            <span style={{ fontSize: 14.5, color: "#9AA8A0" }}>Held at DIFC with partners and recognised by Lord Darzi (WISH) and Dr. Jagat Narula.</span>
           </div>
         </div>
       </section>
 
-      {/* Join the Discussion */}
-      <section id="join-discussion" className="py-16 bg-white">
-        <div className="container-wide">
-          <div className="max-w-3xl mx-auto text-center mb-12">
-            <h2 className="section-title">Join the Discussion</h2>
-            <p className="text-lg text-gray-700">
-              AI TownSquare provides multiple ways to engage in meaningful dialogue about AI's future. Join our community to contribute your perspective.
+      {/* ── cities ───────────────────────────────────────── */}
+      <section id="cities" className="sh-ink-2 sh-pad" style={{ scrollMarginTop: 72 }}>
+        <div className="sh-wrap" style={{ display: "flex", flexDirection: "column", gap: 44 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <Eyebrow>Cities</Eyebrow>
+            <h2 className="sh-h2 sh-h2--sm">Global in voice. Local in presence. Civic by design.</h2>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(190px,100%),1fr))", gap: "28px 24px" }}>
+            <div style={{ borderTop: "2px solid #A9C7B4", paddingTop: 18, display: "flex", flexDirection: "column", gap: 8 }}>
+              <span className="sh-serif" style={{ fontSize: 30 }}>Doha</span>
+              <span className="sh-label">19 SEPT 2024 · CONVENED</span>
+              <span style={{ fontSize: 14.5, color: "#D4DAD6" }}>150+ registered for the first gathering</span>
+            </div>
+            <div style={{ borderTop: "2px solid #FFD60A", paddingTop: 18, display: "flex", flexDirection: "column", gap: 8 }}>
+              <span className="sh-serif" style={{ fontSize: 30 }}>Dubai</span>
+              <span className="sh-label" style={{ color: "#FFD60A" }}>3 APR 2026 · BRIEF PUBLISHED</span>
+              <span style={{ fontSize: 14.5, color: "#D4DAD6" }}>CB-DXB-001</span>
+            </div>
+            {["Singapore", "London", "New York"].map((c) => (
+              <div key={c} style={{ borderTop: "1px dashed rgba(245,242,234,.5)", paddingTop: 18, display: "flex", flexDirection: "column", gap: 8 }}>
+                <span className="sh-serif" style={{ fontSize: 30 }}>{c}</span>
+                <span className="sh-label">2027 · PLANNED</span>
+              </div>
+            ))}
+          </div>
+          <p style={{ margin: 0, fontSize: 15, color: "#9AA8A0", maxWidth: 760 }}>
+            The running series is <em>The Questions We Must Answer</em>. Its first: what should we still do ourselves?
+          </p>
+        </div>
+      </section>
+
+      {/* ── host / apply ─────────────────────────────────── */}
+      <section id="host" className="sh-paper sh-pad" style={{ scrollMarginTop: 72 }}>
+        <div className="sh-wrap" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(420px,100%),1fr))", gap: 56 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+            <Eyebrow>Take part</Eyebrow>
+            <h2 className="sh-h2" style={{ fontSize: "clamp(32px,4vw,54px)" }}>Take a seat, or bring the room to your city.</h2>
+            <p className="sh-text" style={{ fontSize: 17, maxWidth: 500 }}>
+              Seats are given so that no one group fills the room. Hosts get the full protocol, facilitation and the Civic Brief, and the city&apos;s results join the Readiness Index.
             </p>
           </div>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-gray-50 rounded-lg p-8 text-center">
-              <div className="h-16 w-16 bg-[var(--primary)] bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-[var(--primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold mb-4">Online Forums</h3>
-              <p className="text-gray-600 mb-6">
-                Participate in structured discussions on key topics related to AI governance, ethics, and societal impact.
-              </p>
-              <Link href="https://aitownsquare.org" target="_blank" rel="noopener noreferrer" className="btn-outline">
-                Browse Forums
-              </Link>
-            </div>
-
-            <div className="bg-gray-50 rounded-lg p-8 text-center">
-              <div className="h-16 w-16 bg-[var(--primary)] bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-[var(--primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold mb-4">Policy Working Groups</h3>
-              <p className="text-gray-600 mb-6">
-                Join specialized working groups focused on developing policy recommendations for specific AI challenges.
-              </p>
-              <Link href="/join" className="btn-outline">
-                Get Involved
-              </Link>
-            </div>
-
-            <div className="bg-gray-50 rounded-lg p-8 text-center">
-              <div className="h-16 w-16 bg-[var(--primary)] bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-[var(--primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold mb-4">Educational Resources</h3>
-              <p className="text-gray-600 mb-6">
-                Access courses, workshops, and materials designed to build AI literacy and understanding.
-              </p>
-              <Link href="/readiness-institute" className="btn-outline">
-                Browse Resources
-              </Link>
-            </div>
-          </div>
+          <ApplyForm />
         </div>
       </section>
-
-      {/* Newsletter Signup */}
-      <section className="py-16 bg-[var(--primary)] bg-opacity-5">
-        <div className="container-wide">
-          <div className="max-w-3xl mx-auto">
-            <NewsletterSignup />
-          </div>
-        </div>
-      </section>
-    </div>
+    </main>
   );
 }

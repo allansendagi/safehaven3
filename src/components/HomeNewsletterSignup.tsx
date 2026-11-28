@@ -46,37 +46,32 @@ const HomeNewsletterSignup = () => {
 
   if (isSuccess) {
     return (
-      <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 md:p-8">
-        <div className="text-center">
-          <p className="text-lg font-medium text-white">Thank you for subscribing!</p>
-          <p className="text-sm text-white/80 mt-2">Check your email to confirm your subscription.</p>
-        </div>
-      </div>
+      <p className="font-serif text-xl" role="status">
+        Thank you. Check your email to confirm your subscription.
+      </p>
     );
   }
 
   return (
-    <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 md:p-8">
-      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
+    <div>
+      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-xl">
+        <label htmlFor="newsletter-email" className="sr-only">Email address</label>
         <input
+          id="newsletter-email"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="Your email address"
-          className="flex-grow px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/50 text-base"
+          placeholder="Email address"
+          className="flex-grow bg-transparent border-b border-[var(--line-on-ink)] px-0 py-3 text-paper placeholder-[rgba(245,242,234,0.45)] focus:outline-none focus:border-[var(--gold)] text-base"
           disabled={isSubmitting}
           required
         />
-        <button
-          type="submit"
-          className="btn-accent py-3 px-6 whitespace-nowrap"
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? 'Subscribing...' : 'Subscribe'}
+        <button type="submit" className="sh-btn sh-btn--gold justify-center" disabled={isSubmitting}>
+          {isSubmitting ? 'Subscribing…' : 'Subscribe'}
         </button>
       </form>
       {error && (
-        <p className="mt-2 text-red-300 text-sm text-center">{error}</p>
+        <p className="mt-3 text-red-300 text-sm" role="alert">{error}</p>
       )}
     </div>
   );

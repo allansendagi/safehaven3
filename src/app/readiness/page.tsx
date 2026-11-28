@@ -1,165 +1,156 @@
-"use client";
+import type { Metadata } from "next";
+import Link from "next/link";
+import PageHero from "@/components/site/PageHero";
+import Arrow from "@/components/site/Arrow";
 
-import React from 'react';
-import Link from 'next/link';
-import GlobalReadinessVisualization from '@/components/GlobalReadinessVisualization';
-import RegionalReadinessCards from '@/components/RegionalReadinessCards';
-import { trackEvent, EventTypes } from '@/utils/analytics';
-import { useRouter } from 'next/navigation';
+export const metadata: Metadata = {
+  alternates: { canonical: "/readiness" },
+  title: "Societal Readiness Index",
+  description:
+    "A six-pillar benchmark of how prepared a society is for AI, built on policy and infrastructure data and on structured civic dialogue.",
+};
+
+// Pilot baseline as published at aitownsquare.org/sri. Dubai/UAE is the only
+// fully scored cohort; the global average is illustrative.
+const PILLARS = [
+  { name: "Governance Agility", weight: 25, pilot: 72, avg: 45, what: "Regulatory frameworks, policy readiness and institutional capacity for AI oversight." },
+  { name: "Citizen Empowerment", weight: 20, pilot: 58, avg: 38, what: "Public awareness, digital literacy and citizen participation in AI governance." },
+  { name: "Ethical Infrastructure", weight: 20, pilot: 65, avg: 42, what: "Ethical guidelines, bias mitigation, transparency and accountability." },
+  { name: "Economic Adaptability", weight: 15, pilot: 70, avg: 50, what: "Workforce transition, reskilling infrastructure and economic resilience." },
+  { name: "Technological Infrastructure", weight: 10, pilot: 82, avg: 55, what: "Digital infrastructure, data governance and technical capacity." },
+  { name: "Inclusive Foresight", weight: 10, pilot: 60, avg: 35, what: "Future planning, scenario analysis and policy that adapts." },
+];
 
 export default function ReadinessPage() {
-  const router = useRouter();
-
-  const handleClick = async () => {
-    await trackEvent(EventTypes.BUTTON_CLICK, {
-      buttonId: 'start-assessment',
-      location: 'readiness-page'
-    });
-
-    router.push('/readiness-assessment');
-  };
-
-  const pillars = [
-    { name: 'Governance Readiness', score: 45, color: '#3B82F6' },
-    { name: 'Technical Literacy', score: 60, color: '#10B981' },
-    { name: 'Ethical Frameworks', score: 35, color: '#8B5CF6' },
-    { name: 'Infrastructure', score: 70, color: '#F59E0B' },
-    { name: 'Social Adaptation', score: 30, color: '#EC4899' },
-  ];
-
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-[var(--primary)] to-[#2c4c7c] text-white py-16 md:py-24">
-        <div className="container-wide px-4 md:px-6">
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="text-white/70 font-semibold text-sm uppercase tracking-wide mb-4">
-              Measuring Society's AI Preparedness
+    <main>
+      <PageHero
+        eyebrow="02 · Measurement"
+        title={<>Societal Readiness Index. <span className="sh-em">Know where we stand.</span></>}
+        lede="Good AI readiness indices already exist, and none of them ask the public. The SRI scores governance, ethics, infrastructure and the economy alongside structured civic dialogue, so that readiness reflects what citizens experience and not policy documents alone."
+      >
+        <Link href="/readiness/white-paper" className="sh-btn sh-btn--gold">
+          Read the manifesto <Arrow />
+        </Link>
+        <a href="/documents/Towards Societal Readiness-Manifesto.pdf" download className="sh-btn sh-btn--line">
+          Download PDF
+        </a>
+      </PageHero>
+
+      <section className="sh-section">
+        <div className="sh-wrap grid lg:grid-cols-12 gap-12 items-end">
+          <div className="lg:col-span-6">
+            <p className="sh-eyebrow">Pilot baseline</p>
+            <h2 className="sh-h2 mt-6">The first scored cohort: Dubai and the UAE.</h2>
+            <p className="sh-body mt-8">
+              This is a pilot baseline, not yet a global ranking. Dubai and
+              the UAE are the first cohort to be fully scored, benchmarked
+              against an illustrative global average. Scores are revised as
+              new AI TownSquare sessions are held and new cities are added.
+              Doha is planned for 2026.
             </p>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
-              Societal Readiness Index
-            </h1>
-            <p className="text-lg md:text-xl text-white/90 mb-8 max-w-2xl mx-auto">
-              The SRI provides a comprehensive framework for measuring and enhancing society's preparedness for AI integration.
-            </p>
-            <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-4">
-              <Link href="/readiness/white-paper" className="btn-accent">
-                Read the Manifesto
-              </Link>
-              <a href="/documents/Towards Societal Readiness-Manifesto.pdf" download className="btn-outline border-white text-white hover:bg-white hover:text-[var(--primary)]">
-                Download PDF
-              </a>
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8 grid grid-cols-2 border-t border-[var(--line)]">
+            <div className="py-8 pr-6">
+              <p className="font-serif text-8xl leading-none tracking-[-0.04em]">67</p>
+              <p className="sh-num mt-4">Dubai / UAE · out of 100</p>
+            </div>
+            <div className="py-8 pl-6 border-l border-[var(--line)]">
+              <p className="font-serif text-8xl leading-none tracking-[-0.04em] text-muted">44</p>
+              <p className="sh-num mt-4">Global average · illustrative</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Global Readiness Visualization */}
-      <section className="py-12 md:py-16 bg-gray-50">
-        <div className="container-wide px-4 md:px-6">
-          <div className="text-center mb-8 md:mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold text-[var(--primary)] mb-4">
-              Global AI Readiness Assessment
-            </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Regional comparison of AI readiness scores based on Oxford Insights Government AI Readiness Index, 2024
+      <section className="sh-section on-paper-2">
+        <div className="sh-wrap">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-3xl">
+              <p className="sh-eyebrow">What is measured</p>
+              <h2 className="sh-h2 mt-6">Six pillars of readiness.</h2>
+            </div>
+            <p className="sh-num flex items-center gap-5">
+              <span className="flex items-center gap-2"><span className="inline-block w-6 h-[6px] bg-[var(--ink-2)]" /> Dubai / UAE pilot</span>
+              <span className="flex items-center gap-2"><span className="inline-block w-[2px] h-4 bg-[var(--gold-deep)]" /> Global average</span>
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8">
-            <GlobalReadinessVisualization />
-          </div>
-
-          <div>
-            <h3 className="text-xl md:text-2xl font-bold text-[var(--primary)] mb-6 text-center">
-              Regional Breakdown
-            </h3>
-            <RegionalReadinessCards />
-          </div>
-        </div>
-      </section>
-
-      {/* Five Pillars Section */}
-      <section className="py-12 md:py-16">
-        <div className="container-wide px-4 md:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
-            {/* Five Pillars Card */}
-            <div className="bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-gray-100">
-              <h2 className="text-xl md:text-2xl font-bold text-[var(--primary)] mb-6">
-                The Five Pillars of Societal Readiness
-              </h2>
-
-              <div className="space-y-5">
-                {pillars.map((pillar) => (
-                  <div key={pillar.name}>
-                    <div className="flex justify-between items-center mb-2">
-                      <span className="font-medium text-gray-800 text-sm md:text-base">{pillar.name}</span>
-                      <span className="text-sm font-semibold" style={{ color: pillar.color }}>
-                        {pillar.score}%
-                      </span>
-                    </div>
-                    <div className="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
-                      <div
-                        className="h-full rounded-full transition-all duration-1000 ease-out"
-                        style={{ width: `${pillar.score}%`, backgroundColor: pillar.color }}
-                      />
-                    </div>
+          <div className="mt-12">
+            {PILLARS.map((p, i) => (
+              <div key={p.name} className="grid lg:grid-cols-12 gap-x-8 gap-y-3 py-8 border-t border-[var(--line)] last:border-b items-center">
+                <div className="lg:col-span-5">
+                  <span className="sh-num">0{i + 1} · Weight {p.weight}%</span>
+                  <h3 className="sh-h3 mt-2">{p.name}</h3>
+                  <p className="text-[0.98rem] text-muted mt-2 leading-relaxed max-w-md">{p.what}</p>
+                </div>
+                <div className="lg:col-span-6 lg:col-start-7 flex items-center gap-5">
+                  <div
+                    className="relative flex-1 h-[6px] bg-[rgba(11,22,34,0.1)]"
+                    role="img"
+                    aria-label={`${p.name}: Dubai and UAE pilot ${p.pilot} out of 100, illustrative global average ${p.avg}`}
+                  >
+                    <div className="absolute inset-y-0 left-0 bg-[var(--ink-2)]" style={{ width: `${p.pilot}%` }} />
+                    <div className="absolute -top-[6px] h-[18px] w-[2px] bg-[var(--gold-deep)]" style={{ left: `${p.avg}%` }} />
                   </div>
-                ))}
-              </div>
-
-              <p className="mt-6 text-sm text-gray-500">
-                Global average readiness scores across key dimensions (2025 data)
-              </p>
-            </div>
-
-            {/* Why It Matters Card */}
-            <div className="bg-gradient-to-br from-[var(--primary)] to-[#2c4c7c] rounded-2xl p-6 md:p-8 text-white">
-              <h2 className="text-xl md:text-2xl font-bold mb-6">
-                Why Societal Readiness Matters
-              </h2>
-
-              <div className="space-y-4 text-white/90">
-                <p>
-                  As AI capabilities advance at an exponential rate, societies worldwide face unprecedented challenges in adaptation and governance.
-                </p>
-                <p>
-                  The gap between technological development and societal readiness threatens to create instability, inequality, and potential risks.
-                </p>
-                <p>
-                  The SRI provides a quantifiable framework for measuring and enhancing society's preparedness across five key dimensions, enabling targeted interventions where they are most needed.
-                </p>
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-white/20">
-                <div className="flex items-center gap-4">
-                  <div className="text-4xl font-bold">48%</div>
-                  <div className="text-sm text-white/70">
-                    Global average AI readiness score — significant room for improvement
-                  </div>
+                  <span className="font-serif text-4xl w-14 text-right tabular-nums">{p.pilot}</span>
                 </div>
               </div>
-            </div>
+            ))}
+          </div>
+          <a href="https://www.aitownsquare.org/sri/" target="_blank" rel="noopener noreferrer" className="sh-link mt-10">
+            Indicators, sources and methodology <Arrow out />
+          </a>
+        </div>
+      </section>
+
+      <section className="sh-section">
+        <div className="sh-wrap grid lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-5">
+            <p className="sh-eyebrow">How a score is built</p>
+            <h2 className="sh-h2 mt-6">Evidence from records, and from the room.</h2>
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <p className="sh-body">
+              Each indicator is normalised to a scale of 0 to 100 against a
+              best case and a worst case, then weighted by pillar.
+              Governance carries the most weight because regulatory and
+              institutional frameworks set the conditions for everything
+              else.
+            </p>
+            <ul className="mt-8">
+              {[
+                "Public policy and legislative records",
+                "Institutional and infrastructure metrics: connectivity, cybersecurity posture, digital identity coverage",
+                "Structured civic dialogue, captured in the Civic Briefs from AI TownSquare sessions",
+              ].map((src, i) => (
+                <li key={src} className="flex gap-5 py-4 border-t border-[var(--line)] last:border-b">
+                  <span className="sh-num pt-1">0{i + 1}</span>
+                  <span className="text-[1.05rem] leading-relaxed">{src}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-12 md:py-16 bg-gray-50">
-        <div className="container-wide px-4 md:px-6">
-          <div className="max-w-2xl mx-auto text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-[var(--primary)] mb-4">
-              Take the Readiness Assessment
-            </h2>
-            <p className="text-gray-600 mb-8">
-              Evaluate your organization's AI readiness and receive personalized recommendations for improvement.
+      <section className="sh-section on-ink">
+        <div className="sh-wrap grid lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-7">
+            <p className="sh-eyebrow">For governments and institutions</p>
+            <h2 className="sh-h2 mt-6">Find out where your society, or your organisation, is unready.</h2>
+            <p className="sh-lede mt-8">
+              We work with cities, regulators and institutions to score
+              readiness, identify the weakest pillars, and plan what to do
+              about them.
             </p>
-            <button onClick={handleClick} className="btn-primary text-lg px-8 py-4">
-              Start Assessment
-            </button>
+          </div>
+          <div className="lg:col-span-4 lg:col-start-9 flex flex-col gap-3 items-start">
+            <Link href="/join" className="sh-btn sh-btn--gold">Request an assessment <Arrow /></Link>
+            <Link href="/readiness-institute" className="sh-btn sh-btn--line">03 · The Readiness Institute <Arrow /></Link>
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

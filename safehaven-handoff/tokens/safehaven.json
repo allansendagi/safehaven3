@@ -1,0 +1,21 @@
+{
+  "color": {
+    "ink": "#0B1622", "ink2": "#12243A", "inkDeep": "#060D16", "inkCard": "#0E1A29",
+    "paper": "#F5F2EA", "paper2": "#EBE6D9",
+    "gold": "#E3B54A", "goldDeep": "#8A6410",
+    "text2": "#2B3644", "muted": "#586273",
+    "onDark2": "#D9D5CA", "onDark3": "#A3ACB8", "onDark3B": "#8F9AA8", "cool": "#C9CDD3",
+    "hair": "rgba(11,22,34,.14)", "hairDark": "rgba(245,242,234,.16)"
+  },
+  "font": {
+    "serif": "Newsreader", "sans": "Public Sans", "mono": "IBM Plex Mono",
+    "displayA": { "family": "serif", "size": "clamp(44px,6.4vw,88px)", "weight": 300, "tracking": "-0.03em", "lineHeight": 1.02 },
+    "displayB": { "family": "sans", "size": "clamp(52px,7.6vw,112px)", "weight": 600, "tracking": "-0.045em", "lineHeight": 0.98 },
+    "eyebrow": { "family": "mono", "size": "12px", "weight": 500, "tracking": "0.14em", "case": "upper" }
+  },
+  "layout": { "maxA": 1240, "maxB": 1320, "gutter": 40, "gutterPhone": 16, "section": 120, "sectionPhone": 56, "touch": 48 },
+  "radius": { "pill": 999, "cardB": 18, "mediaB": 12, "default": 0 },
+  "motion": { "ringOuterS": 90, "ringInnerS": 120, "ringDotS": 28, "haloS": 6, "risePx": 14, "lineDrawS": 2.2, "reducedMotion": "stop all" },
+  "ringMark": { "viewBox": "0 0 40 40", "circles": [[20, 20, 16], [21.2, 19, 16], [19, 21, 15.6]], "stroke": 1.1 },
+  "quadrants": { "01 Dialogue": "top-right", "02 Measurement": "bottom-right", "03 Action": "bottom-left", "04 Authority": "top-left" }
+}

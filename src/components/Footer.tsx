@@ -1,109 +1,77 @@
-import React from 'react';
-import Link from 'next/link';
+"use client";
 
-const Footer = () => {
+import React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Logo } from "@/components/sh/marks";
+
+const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
+
+export default function Footer() {
+  const pathname = usePathname() || "/";
+
+  // AI TownSquare keeps its own quiet line, pointing back to the whole loop.
+  if (pathname.startsWith("/ai-townsquare")) {
+    return (
+      <footer className="sh-ink" style={{ padding: "48px 0", borderTop: "1px solid var(--sh-hair-dark)" }}>
+        <div className="sh-wrap sh-footer__base" style={{ border: 0, paddingTop: 0 }}>
+          <span>AI TOWNSQUARE IS PART OF SAFEHAVEN · AITOWNSQUARE.ORG</span>
+          <Link href="/" className="sh-a">
+            ← SAFEHAVEN
+          </Link>
+        </div>
+      </footer>
+    );
+  }
+
   return (
-    <footer className="bg-[var(--primary)] text-white">
-      <div className="container-wide py-12 px-4 md:px-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
-          {/* Column 1: About */}
-          <div className="sm:col-span-2 lg:col-span-2">
-            <h3 className="text-xl font-semibold mb-2">SafeHaven</h3>
-            <p className="text-white/90 font-medium mb-3 text-sm">
-              Building the Civic Operating System for the Intelligence Age.
-            </p>
-            <p className="text-white/80 mb-4 text-sm leading-relaxed">
-              We build the systems that help people, institutions, and societies understand AI, measure readiness, adapt to change, and govern increasingly intelligent machines.
-            </p>
-            <p className="text-[var(--accent)] font-semibold text-sm">
-              Dialogue. Measurement. Action. Computable Authority.
-            </p>
-          </div>
+    <footer className="sh-footer">
+      <div className="sh-wrap" style={{ display: "flex", flexDirection: "column", gap: 56 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", gap: 40, flexWrap: "wrap", alignItems: "flex-end" }}>
+          <p className="sh-serif sh-dark" style={{ margin: 0, fontSize: "clamp(32px,4vw,56px)", fontWeight: 500, lineHeight: 1.04, letterSpacing: "-.035em", maxWidth: 760 }}>
+            Civic infrastructure for <span className="sh-g">the Intelligence Age.</span>
+          </p>
+          <span className="sh-footer__logo"><Logo height={110} /></span>
+        </div>
 
-          {/* Column 2: Explore */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">Explore</h3>
-            <ul className="space-y-2 text-sm">
-              <li><Link href="/ai-townsquare" className="text-white/80 hover:text-white transition-colors">AI TownSquare</Link></li>
-              <li><Link href="/nomos-protocol" className="text-white/80 hover:text-white transition-colors">NOMOS Protocol</Link></li>
-              <li><Link href="/readiness" className="text-white/80 hover:text-white transition-colors">Societal Readiness Index</Link></li>
-              <li><Link href="/readiness-institute" className="text-white/80 hover:text-white transition-colors">Readiness Institute</Link></li>
-              <li><Link href="/book" className="text-white/80 hover:text-white transition-colors">The Book</Link></li>
-            </ul>
+        <div className="sh-footer__cols sh-dark">
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <span className="sh-eyebrow">Our work</span>
+            <Link href="/ai-townsquare">AI TownSquare</Link>
+            <Link href="/readiness">Societal Readiness Index</Link>
+            <Link href="/readiness-institute">Readiness Institute</Link>
+            <Link href="/computable-authority">Computable Authority</Link>
+            <Link href="/nomos-protocol">NOMOS</Link>
           </div>
-
-          {/* Column 3: Research & Initiatives */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">Research &amp; Initiatives</h3>
-            <ul className="space-y-2 text-sm">
-              <li><a href="https://aitownsquare.org" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-white transition-colors">AI TownSquare Global</a></li>
-              <li><a href="https://www.nomosprotocol.com" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-white transition-colors">NOMOS Protocol</a></li>
-              <li><Link href="/readiness/white-paper" className="text-white/80 hover:text-white transition-colors">SRI White Paper</Link></li>
-              {/* No dedicated research page exists yet — left unlinked rather than pointed at a placeholder. */}
-              <li><span className="text-white/50">SafeHaven Research</span></li>
-            </ul>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <span className="sh-eyebrow">Read</span>
+            <Link href="/book">The Self-Correcting Future</Link>
+            <a href="https://www.computableauthority.com/research" {...ext}>Research library</a>
+            <a href="https://www.aitownsquare.org/briefs/" target="_blank" rel="noopener noreferrer">Civic Briefs</a>
           </div>
-
-          {/* Column 4: Connect */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">Connect</h3>
-            <p className="font-medium text-white mb-1 text-sm">
-              <Link href="/join" className="hover:text-[var(--accent)] transition-colors">Get Involved</Link>
-            </p>
-            <p className="text-white/80 text-sm leading-relaxed mb-4">
-              Work with us to build the systems needed for the Intelligence Age.
-            </p>
-            <ul className="space-y-2 text-sm mb-4">
-              <li>
-                <a href="mailto:allan@safehavenai.world" className="text-white/80 hover:text-white transition-colors break-all">
-                  allan@safehavenai.world
-                </a>
-              </li>
-              <li className="text-white/80">+974 5017 6561</li>
-            </ul>
-            <div className="flex flex-wrap gap-x-2 gap-y-1 text-sm">
-              <a href="https://linkedin.com/company/safehavenai" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-white transition-colors">LinkedIn</a>
-              <span className="text-white/40">·</span>
-              <a href="https://x.com/AITownSquare" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-white transition-colors">X</a>
-              <span className="text-white/40">·</span>
-              <a href="https://aitownsquare.org" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-white transition-colors">AI TownSquare</a>
-            </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <span className="sh-eyebrow">Elsewhere</span>
+            <a href="https://aitownsquare.org" {...ext}>aitownsquare.org</a>
+            <a href="https://www.computableauthority.com" {...ext}>computableauthority.com</a>
+            <a href="https://www.nomosprotocol.com" {...ext}>nomosprotocol.com</a>
+            <span>
+              <a href="https://linkedin.com/company/safehavenai" {...ext}>LinkedIn</a>&nbsp;·&nbsp;<a href="https://x.com/AITownSquare" {...ext}>X</a>
+            </span>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <span className="sh-eyebrow">SafeHaven</span>
+            <span style={{ userSelect: "all", overflowWrap: "anywhere" }}>allan@safehavenai.world</span>
+            <span>+974 5017 6561</span>
+            <Link href="/about">About</Link>
+            <Link href="/#join">Work with us</Link>
           </div>
         </div>
 
-        {/* Global entities */}
-        <div className="mt-10 pt-8 border-t border-white/20">
-          <h3 className="text-lg font-semibold mb-4">Global</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
-            <div>
-              <span className="font-medium text-white">Qatar</span>
-              <br /><span className="text-white/80">SafeHaven AI LLC</span>
-            </div>
-            <div>
-              <span className="font-medium text-white">United Arab Emirates</span>
-              <br /><span className="text-white/80">SafeHaven AI Ltd.</span>
-            </div>
-            <div>
-              <span className="font-medium text-white">United States</span>
-              <br /><span className="text-white/80">SafeHaven AI Corp.</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-10 pt-8 border-t border-white/20">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-white/60 text-sm text-center sm:text-left">
-              &copy; {new Date().getFullYear()} SafeHaven. All rights reserved.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
-              <Link href="/privacy" className="text-white/60 hover:text-white text-sm transition-colors">Privacy Policy</Link>
-              <Link href="/terms" className="text-white/60 hover:text-white text-sm transition-colors">Terms of Service</Link>
-            </div>
-          </div>
+        <div className="sh-footer__base">
+          <span>© 2026 SAFEHAVEN</span>
+          <span>SAFEHAVEN LLC</span>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

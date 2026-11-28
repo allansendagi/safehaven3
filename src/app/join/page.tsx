@@ -1,194 +1,140 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import Arrow from "@/components/site/Arrow";
+
+const EMPTY = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  organization: "",
+  subject: "",
+  message: "",
+  newsletter: false,
+};
+
+const WAYS = [
+  ["Host an AI TownSquare", "Bring the dialogue to your city, sector or institution."],
+  ["Measure readiness", "Score a society or an organisation against the six pillars."],
+  ["Partner on research", "Work with the Readiness Institute on a gap worth closing."],
+  ["Publish authority with NOMOS", "Make your laws or policies checkable by the systems that must follow them."],
+];
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    organization: "",
-    subject: "",
-    message: "",
-    newsletter: false,
-  });
-  const [statusMessage, setStatusMessage] = useState("");
+  const [formData, setFormData] = useState(EMPTY);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: type === "checkbox" ? checked : value,
-    }));
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value, type } = e.target;
+    const checked = (e.target as HTMLInputElement).checked;
+    setFormData((prev) => ({ ...prev, [name]: type === "checkbox" ? checked : value }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatusMessage(""); // Reset status message
-
+    setStatus("sending");
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-      const result = await response.json();
-      setStatusMessage("Your message has been submitted successfully!");
-      // Optionally, clear the form after successful submission
-      setFormData({
-        firstName: "",
-        lastName: "",
-        email: "",
-        organization: "",
-        subject: "",
-        message: "",
-        newsletter: false,
-      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      setStatus("sent");
+      setFormData(EMPTY);
     } catch (error) {
       console.error("Error submitting form:", error);
-      setStatusMessage("An error occurred while submitting your message.");
+      setStatus("error");
     }
   };
 
   return (
-    <div className="min-h-screen bg-white py-16">
-      <div className="container-wide">
-        <div className="max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold text-[var(--primary)] mb-6 text-center animate-fade-in">
-            Contact Us
-          </h1>
-          <p className="text-xl text-gray-700 mb-12 text-center animate-fade-in">
-            Have questions about Safehaven or want to get involved? We'd love to hear from you.
+    <main>
+      <section className="sh-wrap pt-16 pb-24 md:pt-28 md:pb-32 grid lg:grid-cols-12 gap-14">
+        <div className="lg:col-span-5">
+          <p className="sh-eyebrow">Work with us</p>
+          <h1 className="sh-h1 mt-6">Help build the Intelligence Age.</h1>
+          <p className="sh-lede mt-8">
+            Tell us who you are and what you are trying to do. A person
+            reads every message.
           </p>
-          <div className="bg-white rounded-lg shadow-lg p-8 animate-slide-up">
-            <form className="space-y-6" onSubmit={handleSubmit}>
+
+          <ul className="mt-12">
+            {WAYS.map(([name, what]) => (
+              <li key={name} className="py-5 border-t border-[var(--line)] last:border-b">
+                <p className="font-serif text-xl">{name}</p>
+                <p className="text-muted text-[0.98rem] mt-1">{what}</p>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-10 text-[0.98rem] text-muted">
+            Or write to{" "}
+            <a href="mailto:allan@safehavenai.world" className="text-ink underline underline-offset-4">
+              allan@safehavenai.world
+            </a>
+          </p>
+        </div>
+
+        <div className="lg:col-span-6 lg:col-start-7">
+          {status === "sent" ? (
+            <div className="border-t-2 border-[var(--ink)] pt-8" role="status">
+              <h2 className="sh-h2">Thank you.</h2>
+              <p className="sh-body mt-5">Your message has reached us. We will reply by email.</p>
+            </div>
+          ) : (
+            <form className="space-y-6 border-t-2 border-[var(--ink)] pt-8" onSubmit={handleSubmit}>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-1">
-                    First Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="firstName"
-                    name="firstName"
-                    value={formData.firstName}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-                    required
-                  />
+                  <label htmlFor="firstName" className="sh-label">First name</label>
+                  <input type="text" id="firstName" name="firstName" value={formData.firstName} onChange={handleChange} className="sh-field" autoComplete="given-name" required />
                 </div>
                 <div>
-                  <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-1">
-                    Last Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="lastName"
-                    name="lastName"
-                    value={formData.lastName}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-                    required
-                  />
+                  <label htmlFor="lastName" className="sh-label">Last name</label>
+                  <input type="text" id="lastName" name="lastName" value={formData.lastName} onChange={handleChange} className="sh-field" autoComplete="family-name" required />
                 </div>
               </div>
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                  Email Address *
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-                  required
-                />
+                <label htmlFor="email" className="sh-label">Email</label>
+                <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} className="sh-field" autoComplete="email" required />
               </div>
               <div>
-                <label htmlFor="organization" className="block text-sm font-medium text-gray-700 mb-1">
-                  Organization
-                </label>
-                <input
-                  type="text"
-                  id="organization"
-                  name="organization"
-                  value={formData.organization}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-                />
+                <label htmlFor="organization" className="sh-label">Organisation (optional)</label>
+                <input type="text" id="organization" name="organization" value={formData.organization} onChange={handleChange} className="sh-field" autoComplete="organization" />
               </div>
               <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-1">
-                  Subject *
-                </label>
-                <select
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-                  required
-                >
+                <label htmlFor="subject" className="sh-label">What is this about?</label>
+                <select id="subject" name="subject" value={formData.subject} onChange={handleChange} className="sh-field" required>
                   <option value="">Please select</option>
-                  <option value="general">General Inquiry</option>
-                  <option value="partnership">Partnership Opportunity</option>
-                  <option value="media">Media Request</option>
+                  <option value="partnership">A partnership</option>
+                  <option value="general">A general question</option>
+                  <option value="media">A media request</option>
                   <option value="support">Support</option>
-                  <option value="other">Other</option>
+                  <option value="other">Something else</option>
                 </select>
               </div>
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
-                  Message *
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows={6}
-                  className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-                  required
-                ></textarea>
+                <label htmlFor="message" className="sh-label">Message</label>
+                <textarea id="message" name="message" rows={6} value={formData.message} onChange={handleChange} className="sh-field" required />
               </div>
-              <div className="flex items-start">
-                <div className="flex items-center h-5">
-                  <input
-                    id="newsletter"
-                    name="newsletter"
-                    type="checkbox"
-                    checked={formData.newsletter}
-                    onChange={handleChange}
-                    className="h-4 w-4 text-[var(--primary)] focus:ring-[var(--primary)] border-gray-300 rounded"
-                  />
-                </div>
-                <div className="ml-3 text-sm">
-                  <label htmlFor="newsletter" className="text-gray-700">
-                    Subscribe to The Readiness Institute newsletter for updates on AI readiness and governance
-                  </label>
-                </div>
-              </div>
-              <div className="text-center">
-                <button type="submit" className="btn-primary px-8 py-3">
-                  Submit
-                </button>
-              </div>
+              <label className="flex items-start gap-3 text-[0.95rem] text-muted">
+                <input type="checkbox" name="newsletter" checked={formData.newsletter} onChange={handleChange} className="mt-1 h-4 w-4 accent-[var(--ink)]" />
+                Send me the Readiness Institute newsletter
+              </label>
+              <button type="submit" className="sh-btn sh-btn--ink" disabled={status === "sending"}>
+                {status === "sending" ? "Sending…" : "Send message"} <Arrow />
+              </button>
+              {status === "error" && (
+                <p className="text-red-700 text-[0.95rem]" role="alert">
+                  Your message could not be sent. Please try again, or email us directly.
+                </p>
+              )}
             </form>
-            {statusMessage && (
-              <div className="mt-4 text-center text-green-600">
-                {statusMessage}
-              </div>
-            )}
-          </div>
-          {/* Other content below remains unchanged */}
+          )}
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }
