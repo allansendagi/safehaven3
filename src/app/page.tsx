@@ -157,7 +157,8 @@ export default function Home() {
         <div className="sh-wrap sh-hero__body">
           <a href="https://www.computableauthority.com/research/resolution-a-briefing-for-regulators" target="_blank" rel="noopener noreferrer" className="sh-announce sh-in">
             <span className="sh-announce__tag">New research</span>
-            <span>R-25 · Resolution: a public record of which law governs an automated act</span>
+            <span className="sh-announce__long">R-25 · Resolution: a public record of which law governs an automated act</span>
+            <span className="sh-announce__short">R-25 · Resolution</span>
             <span aria-hidden="true">→</span>
           </a>
           <Eyebrow className="sh-in">SafeHaven · Civic infrastructure for the Intelligence Age</Eyebrow>

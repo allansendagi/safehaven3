@@ -593,3 +593,12 @@ input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]):not([type=
 .sh-header__bar { padding-left: max(var(--sh-gutter), env(safe-area-inset-left)); padding-right: max(var(--sh-gutter), env(safe-area-inset-right)); }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .sh-photo--mono img { filter: grayscale(1) contrast(1.08); }
+
+/* announcement pill: one line on phones */
+.sh-announce__short { display: none; }
+@media (max-width: 720px) {
+  .sh-announce { border-radius: 999px; padding: 5px 14px 5px 5px; gap: 10px; white-space: nowrap; font-size: 14px; }
+  .sh-announce__long { display: none; }
+  .sh-announce__short { display: inline; }
+  .sh-announce__tag { font-size: 11px; padding: 5px 10px; }
+}
