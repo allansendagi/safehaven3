@@ -1,0 +1,61 @@
+/* SafeHaven design tokens — from the 2026-11 redesign canvas.
+   Option A = institution layout (Main.dc.html), Option B = platform layout (HomePlatform.dc.html). */
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Public+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  /* colour */
+  --sh-ink: #0B1622;
+  --sh-ink-2: #12243A;
+  --sh-ink-deep: #060D16;      /* Option B page ground */
+  --sh-ink-card: #0E1A29;      /* Option B cards */
+  --sh-paper: #F5F2EA;
+  --sh-paper-2: #EBE6D9;
+  --sh-gold: #E3B54A;          /* accent on dark */
+  --sh-gold-deep: #8A6410;     /* accent/text on paper */
+  --sh-text-2: #2B3644;        /* body on paper */
+  --sh-muted: #586273;         /* labels on paper */
+  --sh-on-dark-2: #D9D5CA;     /* body on ink (A) */
+  --sh-on-dark-3: #A3ACB8;     /* labels on ink (A) */
+  --sh-on-dark-3b: #8F9AA8;    /* labels on ink (B) */
+  --sh-cool: #C9CDD3;          /* body on ink (B) */
+  --sh-hair: rgba(11, 22, 34, .14);
+  --sh-hair-dark: rgba(245, 242, 234, .16);
+  --sh-photo-a: #1A2B40;       /* placeholder hatch */
+  --sh-photo-b: #132235;
+
+  /* type */
+  --sh-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --sh-sans: 'Public Sans', system-ui, sans-serif;
+  --sh-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --sh-display-a: clamp(44px, 6.4vw, 88px);   /* serif 300, -0.03em, lh 1.02 */
+  --sh-display-b: clamp(52px, 7.6vw, 112px);  /* sans 600, -0.045em, lh .98 */
+  --sh-h2: clamp(34px, 4vw, 56px);
+  --sh-h2-b: clamp(38px, 4.6vw, 64px);
+  --sh-body-lg: 19px;
+  --sh-body: 16px;
+  --sh-eyebrow: 12px;                         /* mono 500, uppercase, .14em */
+
+  /* layout */
+  --sh-max-a: 1240px;
+  --sh-max-b: 1320px;
+  --sh-gutter: 40px;
+  --sh-gutter-phone: 16px;
+  --sh-section: 120px;
+  --sh-section-phone: 56px;
+  --sh-radius-pill: 999px;
+  --sh-radius-card-b: 18px;
+  --sh-radius-media-b: 12px;
+  --sh-touch: 48px;
+
+  /* motion */
+  --sh-ring-outer: 90s;   /* B: 100s */
+  --sh-ring-inner: 120s;  /* B: 140s */
+  --sh-ring-dot: 28s;     /* B: 30s */
+  --sh-halo: 6s;
+  --sh-rise: 14px;
+  --sh-line-draw: 2.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --sh-rise: 0px; }
+}

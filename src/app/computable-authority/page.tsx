@@ -5,6 +5,7 @@ import Arrow from "@/components/site/Arrow";
 import Equation, { TERMS } from "@/components/site/Equation";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/computable-authority" },
   title: "Computable Authority",
   description:
     "Computable Authority is the emerging discipline of making institutional authority executable by machines and verifiable by anyone who did not write it.",

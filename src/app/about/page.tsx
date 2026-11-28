@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import PageHero from "@/components/site/PageHero";
 import Arrow from "@/components/site/Arrow";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About",
   description:
     "SafeHaven builds civic infrastructure for the Intelligence Age: the systems societies need to understand AI, measure readiness, adapt, and govern.",
@@ -17,11 +17,6 @@ const BELIEFS = [
   ["Authority must be verifiable.", "When machines act, the rule that allows the act should be checkable by anyone, at the point where the act takes effect."],
 ];
 
-const ENTITIES = [
-  ["Qatar", "SafeHaven AI LLC"],
-  ["United Arab Emirates", "SafeHaven AI Ltd."],
-  ["United States", "SafeHaven AI Corp."],
-];
 
 export default function AboutPage() {
   return (
@@ -75,44 +70,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="sh-section">
-        <div className="sh-wrap grid lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-4">
-            <Image
-              src="/images/AllanSendagi_mentor.jpg"
-              alt="Allan Sendagi"
-              width={640}
-              height={800}
-              className="w-full max-w-sm h-auto grayscale"
-            />
-          </div>
-          <div className="lg:col-span-7 lg:col-start-6">
-            <p className="sh-eyebrow">Founder</p>
-            <blockquote className="font-serif text-3xl md:text-[2.6rem] leading-[1.15] mt-6">
-              &ldquo;I founded SafeHaven to prepare civilisation for the advent of Artificial Intelligence and Superintelligence.&rdquo;
-            </blockquote>
-            <p className="mt-8 font-semibold">Allan Sendagi</p>
-            <p className="text-muted">Founder, SafeHaven. Author of <em>The Self-Correcting Future</em>.</p>
-            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
-              <Link href="/book" className="sh-link">The book <Arrow /></Link>
-              <a href="https://www.linkedin.com/in/allansendagi/" target="_blank" rel="noopener noreferrer" className="sh-link">LinkedIn <Arrow out /></a>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="sh-section on-ink">
         <div className="sh-wrap">
-          <p className="sh-eyebrow">Where we are</p>
-          <dl className="mt-10 grid md:grid-cols-3 border-t border-[var(--line-on-ink)]">
-            {ENTITIES.map(([place, entity], i) => (
-              <div key={place} className={`py-9 border-[var(--line-on-ink)] ${i > 0 ? "border-t md:border-t-0 md:border-l md:pl-10" : ""}`}>
-                <dt className="font-serif text-3xl">{place}</dt>
-                <dd className="sh-num mt-3">{entity}</dd>
-              </div>
-            ))}
-          </dl>
-          <Link href="/join" className="sh-btn sh-btn--gold mt-12">Work with us <Arrow /></Link>
+          <p className="sh-eyebrow">SafeHaven LLC</p>
+          <Link href="/join" className="sh-btn sh-btn--gold mt-8">Work with us <Arrow /></Link>
         </div>
       </section>
     </main>

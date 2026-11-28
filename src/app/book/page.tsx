@@ -175,16 +175,6 @@ const BookPage = () => {
             
             <div className="md:sticky md:top-24">
               <div className="bg-white rounded-lg shadow-lg p-6 space-y-6">
-                <div className="relative w-full h-64 mb-4">
-                  <Image
-                    src="/images/AllanSendagi_mentor.jpg"
-                    alt="Allan Sendagi"
-                    fill
-                    style={{ objectFit: 'cover' }}
-                    className="rounded-lg"
-                  />
-                </div>
-                
                 <h3 className="text-xl font-bold">About the Author</h3>
                 <div className="flex items-center justify-between">
                   <h4 className="text-lg font-semibold">Allan Sendagi</h4>

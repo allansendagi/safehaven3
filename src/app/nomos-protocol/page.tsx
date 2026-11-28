@@ -4,6 +4,7 @@ import PageHero from "@/components/site/PageHero";
 import Arrow from "@/components/site/Arrow";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/nomos-protocol" },
   title: "NOMOS",
   description:
     "NOMOS makes institutional authority computable, and verifiable where the act takes effect. Authorize the act, not the agent.",

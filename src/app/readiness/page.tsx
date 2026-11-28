@@ -4,6 +4,7 @@ import PageHero from "@/components/site/PageHero";
 import Arrow from "@/components/site/Arrow";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/readiness" },
   title: "Societal Readiness Index",
   description:
     "A six-pillar benchmark of how prepared a society is for AI, built on policy and infrastructure data and on structured civic dialogue.",

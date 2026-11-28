@@ -2,103 +2,112 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { Logo } from "@/components/sh/marks";
 
-const NAV = [
+type Item = { href: string; label: string };
+
+const MAIN: Item[] = [
+  { href: "/nomos-protocol", label: "NOMOS" },
   { href: "/ai-townsquare", label: "AI TownSquare" },
   { href: "/readiness", label: "Readiness Index" },
   { href: "/readiness-institute", label: "Institute" },
   { href: "/computable-authority", label: "Computable Authority" },
-  { href: "/nomos-protocol", label: "NOMOS" },
   { href: "/about", label: "About" },
 ];
 
-const Header = () => {
-  const [open, setOpen] = React.useState(false);
-  const pathname = usePathname();
+const TOWNSQUARE: Item[] = [
+  { href: "#how", label: "How it works" },
+  { href: "#dubai", label: "Dubai record" },
+  { href: "#cities", label: "Cities" },
+  { href: "#host", label: "Host one" },
+];
 
-  // Close the phone menu when the page changes.
+/** One header, four treatments: over the home hero, paper on inner pages,
+ *  ink on AI TownSquare (with its own section nav), and a quiet bar on the letter. */
+export default function Header() {
+  const pathname = usePathname() || "/";
+  const [open, setOpen] = React.useState(false);
   React.useEffect(() => setOpen(false), [pathname]);
 
-  return (
-    <header className="sticky top-0 z-50 bg-paper/90 backdrop-blur border-b border-[var(--line)]">
-      <div className="sh-wrap flex items-center justify-between h-[68px]">
-        <Link href="/" className="flex items-center" aria-label="SafeHaven, home">
-          <Image
-            src="/images/logo/SafeHaven_Logo_Black.png"
-            alt="SafeHaven"
-            width={863}
-            height={616}
-            priority
-            className="h-14 w-auto"
-          />
-        </Link>
+  const isHome = pathname === "/";
+  const isTS = pathname.startsWith("/ai-townsquare");
+  const isLetter = pathname.startsWith("/letter");
 
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-8" aria-label="Main">
-          {NAV.map((item) => {
-            const active = pathname === item.href || pathname?.startsWith(item.href + "/");
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={`text-[0.93rem] font-medium transition-colors ${
-                  active ? "text-ink" : "text-muted hover:text-ink"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+  const tone = isHome ? "sh-header--over" : isTS ? "sh-header--dark" : "";
+  const nav = isTS ? TOWNSQUARE : MAIN;
+  const cta = isTS ? { href: "#host", label: "Apply for a seat", v: "sh-btn--gold" } : { href: "/join", label: "Work with us", v: "sh-btn--gold" };
+  const dark = isHome || isTS;
 
-        <div className="hidden lg:block">
-          <Link href="/join" className="sh-btn sh-btn--ink !py-2.5 !px-5">
-            Work with us
+  if (isLetter) {
+    return (
+      <header className="sh-header">
+        <div className="sh-wrap sh-header__bar">
+          <Link href="/" className="sh-header__brand" aria-label="SafeHaven, home">
+            <Logo height={56} />
+          </Link>
+          <Link href="/" className="sh-a" style={{ fontSize: 15, color: "#fff" }}>
+            ← SafeHaven
           </Link>
         </div>
+      </header>
+    );
+  }
+
+  return (
+    <>
+    <a href="#main" className="sh-skip">Skip to content</a>
+    <header className={`sh-header ${tone}`}>
+      <div className="sh-wrap sh-header__bar">
+        <Link href="/" className="sh-header__brand" aria-label="SafeHaven, home">
+          <Logo height={56} />
+          {isTS && <span className="sh-header__sub">/ 01 · AI TOWNSQUARE</span>}
+        </Link>
+
+        <nav className="sh-header__nav" aria-label={isTS ? "AI TownSquare" : "Main"}>
+          {nav.map((i) => (
+            <Link key={i.href} href={i.href} aria-current={pathname === i.href ? "page" : undefined}>
+              {i.label}
+            </Link>
+          ))}
+        </nav>
+
+        <Link href={cta.href} className={`sh-btn sh-btn--sm ${cta.v} sh-header__cta`}>
+          {cta.label}
+        </Link>
 
         <button
-          className="lg:hidden -mr-2 p-2 text-ink"
-          onClick={() => setOpen(!open)}
+          className="sh-header__menu"
+          onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          aria-controls="mobile-nav"
+          aria-controls="sh-drawer"
           aria-label={open ? "Close menu" : "Open menu"}
         >
-          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
             {open ? (
-              <path strokeLinecap="round" d="M6 18L18 6M6 6l12 12" />
+              <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" strokeWidth="1.5" />
             ) : (
-              <path strokeLinecap="round" d="M4 8h16M4 16h16" />
+              <path d="M2 6h14M2 12h14" stroke="currentColor" strokeWidth="1.5" />
             )}
           </svg>
         </button>
       </div>
 
       {open && (
-        <nav id="mobile-nav" className="lg:hidden border-t border-[var(--line)] bg-paper" aria-label="Main">
-          <div className="sh-wrap py-4 flex flex-col">
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="py-3 font-serif text-2xl border-b border-[var(--line)]"
-              >
-                {item.label}
+        <nav id="sh-drawer" className="sh-header__drawer" aria-label="Menu">
+          <div className="sh-wrap" style={{ paddingBlock: "8px 24px" }}>
+            {(isTS ? [...TOWNSQUARE, { href: "/", label: "SafeHaven home" }] : MAIN).map((i) => (
+              <Link key={i.href} href={i.href} className="item" onClick={() => setOpen(false)}>
+                {i.label}
               </Link>
             ))}
-            <Link href="/book" className="py-3 font-serif text-2xl border-b border-[var(--line)]">
-              The Book
-            </Link>
-            <Link href="/join" className="sh-btn sh-btn--ink mt-5 justify-center">
-              Work with us
+            <Link href={cta.href} className="sh-btn sh-btn--gold" style={{ width: "100%", marginTop: 20 }} onClick={() => setOpen(false)}>
+              {cta.label}
             </Link>
           </div>
         </nav>
       )}
     </header>
+    </>
   );
-};
-
-export default Header;
+}

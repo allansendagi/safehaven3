@@ -4,6 +4,7 @@ import PageHero from "@/components/site/PageHero";
 import Arrow from "@/components/site/Arrow";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/readiness-institute" },
   title: "Readiness Institute",
   description:
     "The Readiness Institute turns what the Societal Readiness Index finds into research, programmes and new models for adapting to AI.",

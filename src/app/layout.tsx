@@ -5,37 +5,68 @@ import type { Metadata } from "next";
 import "@fontsource-variable/newsreader";
 import "@fontsource-variable/newsreader/wght-italic.css";
 import "@fontsource-variable/public-sans";
+import "@fontsource-variable/inter-tight";
+import "@fontsource/playfair-display/700.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
+import "./sh.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/react";
 
+const mission = "Preparing civilisation for the advent of artificial intelligence and superintelligence.";
 const description =
-  "AI advances exponentially. Human systems adapt linearly. SafeHaven builds the civic infrastructure that closes the gap: dialogue, measurement, action and computable authority.";
+  "SafeHaven is preparing civilisation for the advent of artificial intelligence and superintelligence. It builds the civic infrastructure that closes the gap between what AI can do and what institutions are ready for: AI TownSquare, the Societal Readiness Index, the Readiness Institute, and Computable Authority with its protocol, NOMOS.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.safehavenai.world"),
   title: {
-    default: "SafeHaven: Preparing civilization for the age of AI",
+    default: "SafeHaven: Preparing civilisation for the advent of AI and superintelligence",
     template: "%s | SafeHaven",
   },
   description,
-  keywords:
-    "SafeHaven, societal readiness, AI governance, AI TownSquare, Societal Readiness Index, Readiness Institute, Computable Authority, NOMOS",
+  applicationName: "SafeHaven",
+  keywords: [
+    "SafeHaven", "AI readiness", "superintelligence", "AI governance", "civic infrastructure",
+    "AI TownSquare", "Societal Readiness Index", "Readiness Institute", "Computable Authority", "NOMOS",
+  ],
+  themeColor: "#182D21",
   openGraph: {
-    title: "SafeHaven: Preparing civilization for the age of AI",
-    description,
+    title: "SafeHaven",
+    description: mission,
     url: "https://www.safehavenai.world",
     siteName: "SafeHaven",
     type: "website",
+    locale: "en_GB",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SafeHaven: Preparing civilization for the age of AI",
-    description,
+    title: "SafeHaven",
+    description: mission,
+    site: "@AITownSquare",
   },
+  formatDetection: { telephone: false },
+};
+
+/* Organisation details for search engines (schema.org). */
+const ORG_LD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "SafeHaven",
+  url: "https://www.safehavenai.world",
+  logo: "https://www.safehavenai.world/icon-512.png",
+  slogan: mission,
+  description,
+  email: "allan@safehavenai.world",
+  sameAs: [
+    "https://aitownsquare.org",
+    "https://www.computableauthority.com",
+    "https://www.nomosprotocol.com",
+    "https://www.linkedin.com/company/safehavenai",
+    "https://x.com/AITownSquare",
+  ],
+  legalName: "SafeHaven LLC",
 };
 
 export default function RootLayout({
@@ -46,8 +77,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} />
         <Header />
-        {children}
+        <div id="main" tabIndex={-1} style={{ outline: "none" }}>
+          {children}
+        </div>
         <Footer />
         <Analytics />
       </body>
