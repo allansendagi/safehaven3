@@ -1,72 +1,101 @@
 "use client";
 
-import React from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
 
+const NAV = [
+  { href: "/ai-townsquare", label: "AI TownSquare" },
+  { href: "/readiness", label: "Readiness Index" },
+  { href: "/readiness-institute", label: "Institute" },
+  { href: "/nomos-protocol", label: "NOMOS" },
+  { href: "/about", label: "About" },
+];
 
 const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(false);
+  const pathname = usePathname();
+
+  // Close the phone menu when the page changes.
+  React.useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className="bg-white shadow-sm sticky top-0 z-50">
-      <div className="container-wide py-4">
-        <div className="flex justify-between items-center">
+    <header className="sticky top-0 z-50 bg-paper/90 backdrop-blur border-b border-[var(--line)]">
+      <div className="sh-wrap flex items-center justify-between h-[68px]">
+        <Link href="/" className="flex items-center" aria-label="SafeHaven, home">
+          <Image
+            src="/images/logo/SafeHaven_Logo_Black.png"
+            alt="SafeHaven"
+            width={863}
+            height={616}
+            priority
+            className="h-14 w-auto"
+          />
+        </Link>
 
-          {/* Logo */}
-          <Link href="/" className="flex items-center">
-            <Image
-              src="/images/logo/SafeHaven_Logo_Black.png"
-              alt="Safehaven Logo"
-              width={100}
-              height={40}
-              className="w-24 md:w-32 h-auto"
-            />
+        <nav className="hidden lg:flex items-center gap-8" aria-label="Main">
+          {NAV.map((item) => {
+            const active = pathname === item.href || pathname?.startsWith(item.href + "/");
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`text-[0.93rem] font-medium transition-colors ${
+                  active ? "text-ink" : "text-muted hover:text-ink"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="hidden lg:block">
+          <Link href="/join" className="sh-btn sh-btn--ink !py-2.5 !px-5">
+            Work with us
           </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-4">
-            <Link href="/ai-townsquare" className="text-gray-700 hover:text-[var(--primary)] font-semibold">AI TownSquare</Link>
-            <Link href="/nomos-protocol" className="text-gray-700 hover:text-[var(--primary)] font-semibold">NOMOS</Link>
-            <Link href="/readiness" className="text-gray-700 hover:text-[var(--primary)] font-semibold">Readiness Index</Link>
-            <Link href="/readiness-institute" className="text-gray-700 hover:text-[var(--primary)] font-semibold">Readiness Institute</Link>
-            <Link href="/book" className="text-gray-700 hover:text-[var(--primary)] font-semibold">The Book</Link>
-          </nav>
-
-          {/* CTA Button */}
-          <div className="hidden md:block">
-            <Link href="/join" className="btn-primary">Get Involved</Link>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-gray-700 focus:outline-none"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              {isMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
         </div>
 
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <nav className="md:hidden mt-4 pb-4">
-            <div className="flex flex-col space-y-4">
-              <Link href="/ai-townsquare" className="text-gray-700 hover:text-[var(--primary)] font-semibold">AI TownSquare</Link>
-              <Link href="/nomos-protocol" className="text-gray-700 hover:text-[var(--primary)] font-semibold">NOMOS</Link>
-              <Link href="/readiness" className="text-gray-700 hover:text-[var(--primary)] font-semibold">Readiness Index</Link>
-              <Link href="/readiness-institute" className="text-gray-700 hover:text-[var(--primary)] font-semibold">Readiness Institute</Link>
-              <Link href="/book" className="text-gray-700 hover:text-[var(--primary)] font-semibold">The Book</Link>
-              <Link href="/join" className="btn-primary inline-block text-center">Get Involved</Link>
-            </div>
-          </nav>
-        )}
+        <button
+          className="lg:hidden -mr-2 p-2 text-ink"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          aria-label={open ? "Close menu" : "Open menu"}
+        >
+          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            {open ? (
+              <path strokeLinecap="round" d="M6 18L18 6M6 6l12 12" />
+            ) : (
+              <path strokeLinecap="round" d="M4 8h16M4 16h16" />
+            )}
+          </svg>
+        </button>
       </div>
+
+      {open && (
+        <nav id="mobile-nav" className="lg:hidden border-t border-[var(--line)] bg-paper" aria-label="Main">
+          <div className="sh-wrap py-4 flex flex-col">
+            {NAV.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="py-3 font-serif text-2xl border-b border-[var(--line)]"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link href="/book" className="py-3 font-serif text-2xl border-b border-[var(--line)]">
+              The Book
+            </Link>
+            <Link href="/join" className="sh-btn sh-btn--ink mt-5 justify-center">
+              Work with us
+            </Link>
+          </div>
+        </nav>
+      )}
     </header>
   );
 };
