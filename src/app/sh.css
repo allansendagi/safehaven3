@@ -680,3 +680,4 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { .sh-missions__item { transition: none; } .sh-missions__item:hover { transform: none; } }
 .sh-lx__mission { margin: 0; padding: 14px 18px; border-left: 3px solid var(--sh-orange); background: rgba(24, 45, 33, .05); font-size: 16px; line-height: 1.5; font-weight: 500; color: var(--sh-text); }
 .sh-lx__mission span { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sh-orange-text); margin-bottom: 4px; }
+.sh-flow { margin-top: 14px !important; padding-left: 16px; border-left: 3px solid var(--sh-orange); color: var(--sh-text) !important; font-weight: 500; }
