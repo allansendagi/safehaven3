@@ -36,7 +36,7 @@ const NOMOS = [
 
 const PARTS: LoopPart[] = [
   {
-    id: "hear", n: "01", kind: "Hear", name: "AI TownSquare", line: "Give society a place to think together.",
+    id: "hear", n: "01", kind: "Dialogue", name: "AI TownSquare", line: "Give society a place to think together.",
     body: "Twenty-five people from across a society, one question, sixty minutes, and a public Civic Brief within 48 hours. First convened in Doha in 2024; most recently at DIFC, Dubai.",
     built: [
       { name: "The AI TownSquare protocol", note: "Seven phases, the same in every city: Prime, Complicate, Position, Breakout, Shareback, Synthesize, Capture.", href: "/ai-townsquare" },
@@ -50,7 +50,7 @@ const PARTS: LoopPart[] = [
     ],
   },
   {
-    id: "measure", n: "02", kind: "Measure", name: "Societal Readiness Index", line: "Know where we stand.",
+    id: "measure", n: "02", kind: "Measurement", name: "Societal Readiness Index", line: "Know where we stand.",
     body: "Six pillars of a society's capacity to adapt to AI, scored from policy and infrastructure data and from what citizens say in the room. Good indices already exist, and none of them ask the public. This one does.",
     built: [
       { name: "The Index", note: "Governance agility, citizen empowerment, ethical infrastructure, economic adaptability, technological infrastructure, inclusive foresight.", href: "/readiness" },
@@ -63,7 +63,7 @@ const PARTS: LoopPart[] = [
     ],
   },
   {
-    id: "act", n: "03", kind: "Act", name: "Readiness Institute", line: "Close the gaps, then measure again.",
+    id: "act", n: "03", kind: "Action", name: "Readiness Institute", line: "Close the gaps, then measure again.",
     body: "Research and programmes aimed at the weakest pillars the Index finds, in healthcare, finance, government and education. Its work is judged the way it begins: by measuring again.",
     built: [
       { name: "Institute programmes", note: "Readiness reviews and programmes for institutions adopting AI.", href: "/readiness-institute" },
@@ -76,7 +76,7 @@ const PARTS: LoopPart[] = [
     ],
   },
   {
-    id: "bind", n: "04", kind: "Bind", name: "Computable Authority", line: "Authorize the act, not the agent.",
+    id: "bind", n: "04", kind: "Authority", name: "Computable Authority", line: "Authorize the act, not the agent.",
     body: "The discipline of making institutional authority executable by machines and verifiable by anyone who did not write it. NOMOS, its protocol, makes what a society decides hold where machines act.",
     built: [
       { name: "NOMOS", note: "Every agent action checked against signed institutional authority.", href: "#nomos" },
@@ -249,9 +249,14 @@ export default function Home() {
               <span className="sh-eyebrow">The framework · The Self-Correcting Future</span>
               <h2 className="sh-h2">A society that finds its errors quickly, and has the means to fix them.</h2>
             </div>
+            <div>
             <p className="sh-text">
-              A self-correcting mechanism, built to multiply collective wisdom at the pace AI multiplies computational power. Four parts: a society hears itself, measures where it stands, acts on the gaps, and binds the result to the machines that act for it. Then it hears itself again. Each part works alone; together they correct.
+              A self-correcting mechanism, built to multiply collective wisdom at the pace AI multiplies computational power. Four parts: dialogue, where a society hears itself; measurement, where it sees where it stands; action, where it closes the gaps; and authority, which binds the result to the machines that act for it. Each part works alone; together they correct.
             </p>
+            <p className="sh-text sh-flow">
+              What citizens say becomes evidence in the Index. The Index shows the Institute where to act. Authority makes the result binding on machines. Then the room meets again.
+            </p>
+            </div>
           </div>
           <LoopExplorer parts={PARTS} />
         </div>
