@@ -117,3 +117,16 @@ export function PillarBar({ label, value, avg }: { label: string; value: number;
 }
 
 export const ArrowR = () => <span aria-hidden="true">→</span>;
+
+/** A mission, stated large: the opening promise of each part of SafeHaven. */
+export function MissionBand({ label, mission, vision, tone = "paper" }: { label: string; mission: string; vision?: string; tone?: "paper" | "ink" }) {
+  return (
+    <section className={`sh-mission ${tone === "ink" ? "sh-ink sh-dark" : "sh-paper"}`} aria-label={label}>
+      <div className="sh-wrap sh-mission__in">
+        <span className="sh-eyebrow">{label}</span>
+        <p className="sh-mission__text">{mission}</p>
+        {vision && <p className="sh-mission__vision">{vision}</p>}
+      </div>
+    </section>
+  );
+}

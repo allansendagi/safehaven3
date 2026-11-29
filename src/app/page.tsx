@@ -37,7 +37,7 @@ const NOMOS = [
 const PARTS: LoopPart[] = [
   {
     id: "hear", n: "01", kind: "Hear", name: "AI TownSquare", line: "Give society a place to think together.",
-    body: "The people who live with AI are rarely in the room where it is decided. Twenty-five people from across a society, one question, sixty minutes, and a public Civic Brief within 48 hours. First convened at DIFC, Dubai, in April 2026.",
+    body: "Twenty-five people from across a society, one question, sixty minutes, and a public Civic Brief within 48 hours. First convened in Doha in 2024; most recently at DIFC, Dubai.",
     built: [
       { name: "The AI TownSquare protocol", note: "Seven phases, the same in every city: Prime, Complicate, Position, Breakout, Shareback, Synthesize, Capture.", href: "/ai-townsquare" },
       { name: "Civic Briefs", note: "What the room concluded, in its own words. Numbered and permanent, starting with CB-DXB-001.", href: "https://www.aitownsquare.org/briefs/" },
@@ -214,6 +214,33 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Mission-driven: one mission, carried by each part ── */}
+      <section className="sh-paper sh-pad" aria-labelledby="missions-title">
+        <div className="sh-wrap" style={{ display: "flex", flexDirection: "column", gap: 48 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 1000 }}>
+            <span className="sh-eyebrow">Everything we do is mission-driven</span>
+            <h2 id="missions-title" className="sh-h2">One mission, carried by every part of SafeHaven.</h2>
+          </div>
+          <div className="sh-missions">
+            <Link href="/ai-townsquare" className="sh-missions__item">
+              <span className="sh-missions__who">AI TownSquare</span>
+              <span className="sh-missions__what">To bridge the gap between AI advancement and societal readiness.</span>
+              <span className="sh-missions__go">The mission in practice →</span>
+            </Link>
+            <Link href="/computable-authority" className="sh-missions__item">
+              <span className="sh-missions__who">Computable Authority</span>
+              <span className="sh-missions__what">To transition the world’s governance from passive text to active code, establishing machine-enforced human sovereignty.</span>
+              <span className="sh-missions__go">The discipline →</span>
+            </Link>
+            <Link href="/nomos-protocol" className="sh-missions__item">
+              <span className="sh-missions__who">NOMOS</span>
+              <span className="sh-missions__what">Enabling Computable Authority for the next era of civilisation.</span>
+              <span className="sh-missions__go">The protocol →</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ── The Self-Correcting Future: the framework ─────────── */}
       <section id="framework" className="sh-paper sh-pad" style={{ scrollMarginTop: 80 }}>
         <div className="sh-wrap" style={{ display: "flex", flexDirection: "column", gap: 56 }}>
@@ -236,7 +263,7 @@ export default function Home() {
           <div className="sh-head sh-dark">
             <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
               <span className="nomos-wordmark sh-nomos-mark" aria-label="NOMOS">nomos</span>
-              <h2 className="sh-h2">Enabling Computable Authority.</h2>
+              <h2 className="sh-h2">Enabling Computable Authority for the next era of civilisation.</h2>
               <p className="sh-nomos__tag">Authorize the act, not the agent.</p>
             </div>
             <p className="sh-text">
