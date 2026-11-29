@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/site/PageHero";
+import { MissionBand } from "@/components/sh/ui";
 import Arrow from "@/components/site/Arrow";
 import Equation, { TERMS } from "@/components/site/Equation";
 
@@ -47,6 +48,7 @@ export default function ComputableAuthorityPage() {
           The research library <Arrow out />
         </a>
       </PageHero>
+      <MissionBand label="The mission" mission="To transition the world’s governance from passive text to active code, establishing machine-enforced human sovereignty." vision="Through an open, machine-executable standard, we envision a world where machines execute exactly the authority people grant, while humans retain the power to authorize it, decide the cases it reserves, and remain accountable for the outcomes." />
 
       <section className="sh-section">
         <div className="sh-wrap grid lg:grid-cols-12 gap-12">

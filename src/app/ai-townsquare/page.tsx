@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Button, Eyebrow, PhotoFrame, Stat } from "@/components/sh/ui";
+import { Button, Eyebrow, PhotoFrame, Stat, MissionBand } from "@/components/sh/ui";
 import { ApplyForm } from "@/components/sh/interactive";
 
 export const metadata: Metadata = {
@@ -47,6 +47,8 @@ export default function AITownSquarePage() {
           <Stat n="48" suffix="h" label="to a public Civic Brief, numbered and permanent" />
         </div>
       </section>
+
+      <MissionBand label="The mission" mission="To bridge the gap between AI advancement and societal readiness." />
 
       {/* ── how: seven phases on a ring ──────────────────── */}
       <section id="how" className="sh-paper sh-pad" style={{ scrollMarginTop: 72 }}>

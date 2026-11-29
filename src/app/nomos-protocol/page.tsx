@@ -36,8 +36,8 @@ export default function NomosProtocolPage() {
   return (
     <main>
       <PageHero
-        eyebrow="Computable Authority · The working protocol"
-        title={<>NOMOS. <span className="sh-em">Make institutional authority computable.</span></>}
+        eyebrow="The mission · The working protocol of Computable Authority"
+        title={<>NOMOS. <span className="sh-em">Enabling Computable Authority for the next era of civilisation.</span></>}
         lede="AI systems can act faster than institutions can explain their authority. NOMOS turns laws, regulations and policies into rules a machine can check and anyone can verify, so that an AI system acts only where an institution has said it may."
       >
         <a href="https://www.nomosprotocol.com" target="_blank" rel="noopener noreferrer" className="sh-btn sh-btn--gold">

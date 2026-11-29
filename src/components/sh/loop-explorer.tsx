@@ -11,6 +11,7 @@ export type LoopPart = {
   body: string;
   built: { name: string; note: string; href: string }[];
   evidence: { n: string; label: string; tag?: string }[];
+  mission?: string;
 };
 
 const ARCS = [
@@ -90,6 +91,7 @@ export function LoopExplorer({ parts }: { parts: LoopPart[] }) {
         <span className="sh-eyebrow">{p.n} · {p.kind}</span>
         <h3 className="sh-lx__name">{p.name}</h3>
         <p className="sh-lx__line">{p.line}</p>
+        {p.mission && <p className="sh-lx__mission"><span>Mission</span>{p.mission}</p>}
         <p className="sh-text">{p.body}</p>
 
         <div className="sh-lx__cols">
