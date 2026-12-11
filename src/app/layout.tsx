@@ -59,6 +59,10 @@ const ORG_LD = {
   slogan: mission,
   description,
   email: "allan@safehavenai.world",
+  contactPoint: [
+    { "@type": "ContactPoint", contactType: "general enquiries", name: "Allan Sendagi", email: "allan@safehavenai.world", areaServed: "Worldwide" },
+    { "@type": "ContactPoint", contactType: "sales", name: "Bassel Mahmoud", email: "bassel@nomosprotocol.com", areaServed: "Worldwide" },
+  ],
   sameAs: [
     "https://aitownsquare.org",
     "https://www.computableauthority.com",
