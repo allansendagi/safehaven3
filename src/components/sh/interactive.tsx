@@ -297,7 +297,7 @@ export function ApplyForm() {
         }),
       });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(j.error || "Could not send just now. Please write to allan@safehavenai.world.");
+      if (!r.ok) throw new Error(j.error || "Could not send just now. Please write to allan@safehavenai.world or bassel@nomosprotocol.com.");
       setState({ kind: "ok", msg: "Thank you. We'll be in touch." });
       form.reset();
     } catch (err) {

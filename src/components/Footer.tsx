@@ -62,7 +62,7 @@ const SOCIAL = [
   },
 ];
 
-const EMAIL = "allan@safehavenai.world";
+const EMAILS = ["allan@safehavenai.world", "bassel@nomosprotocol.com"];
 
 function FooterLink({ l }: { l: L }) {
   if (l.href.startsWith("http"))
@@ -109,12 +109,12 @@ function Subscribe() {
 }
 
 export default function Footer() {
-  const [copied, setCopied] = React.useState(false);
-  const copy = async () => {
+  const [copied, setCopied] = React.useState<string | null>(null);
+  const copy = async (email: string) => {
     try {
-      await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      await navigator.clipboard.writeText(email);
+      setCopied(email);
+      setTimeout(() => setCopied(null), 1800);
     } catch {
       /* the address stays visible and selectable */
     }
@@ -151,10 +151,12 @@ export default function Footer() {
           ))}
           <div className="sh-f__col sh-f__contact">
             <span className="sh-f__kicker">Contact</span>
-            <button type="button" className="sh-f__email" onClick={copy} aria-label={`Copy email address ${EMAIL}`}>
-              <span>{EMAIL}</span>
-              <span className="sh-f__copy" aria-hidden="true">{copied ? "Copied" : "Copy"}</span>
-            </button>
+            {EMAILS.map((email) => (
+              <button key={email} type="button" className="sh-f__email" onClick={() => copy(email)} aria-label={`Copy email address ${email}`}>
+                <span>{email}</span>
+                <span className="sh-f__copy" aria-hidden="true">{copied === email ? "Copied" : "Copy"}</span>
+              </button>
+            ))}
             <span className="sh-f__plain">+974 5017 6561</span>
             <div className="sh-f__social">
               {SOCIAL.map((s) => (
