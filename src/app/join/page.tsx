@@ -20,6 +20,11 @@ const WAYS = [
   ["Publish authority with NOMOS", "Make your laws or policies checkable by the systems that must follow them."],
 ];
 
+const TEAM = [
+  { name: "Allan Sendagi", title: "Founder", location: "Doha, Qatar", email: "allan@safehavenai.world" },
+  { name: "Bassel Mahmoud", title: "Global Head of Sales", location: "Dubai, UAE", email: "bassel@nomosprotocol.com" },
+];
+
 export default function ContactPage() {
   const [formData, setFormData] = useState(EMPTY);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -70,12 +75,20 @@ export default function ContactPage() {
             ))}
           </ul>
 
-          <p className="mt-10 text-[0.98rem] text-muted">
-            Or write to{" "}
-            <a href="mailto:allan@safehavenai.world" className="text-ink underline underline-offset-4">
-              allan@safehavenai.world
-            </a>
-          </p>
+          <div className="mt-10">
+            <p className="sh-label">Or write to us directly</p>
+            <ul className="mt-4 grid sm:grid-cols-2 gap-8">
+              {TEAM.map((p) => (
+                <li key={p.email}>
+                  <p className="font-serif text-xl">{p.name}</p>
+                  <p className="text-muted text-[0.98rem] mt-1">{p.title} · {p.location}</p>
+                  <a href={`mailto:${p.email}`} className="text-ink underline underline-offset-4 text-[0.98rem] break-all">
+                    {p.email}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div className="lg:col-span-6 lg:col-start-7">
